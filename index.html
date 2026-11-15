@@ -927,56 +927,111 @@
       };
       syncMobileCart();
 
-      // Render up to 4 Best Sellers in Customer Favourites
-      const container = document.getElementById("index-products-container");
       const loadedProducts = await loadProducts();
 
+      // Dynamically generate Shop by Fragrance Type category cards from spreadsheet products
+      const categoriesGrid = document.querySelector(".categories-grid");
+      if (categoriesGrid && loadedProducts && loadedProducts.length > 0) {
+        // Collect unique categories and assign an image and sample description
+        const categoryMap = new Map();
+        loadedProducts.forEach(p => {
+          if (!p.category) return;
+          const rawCats = String(p.category).split(/[,/|]+/).map(c => c.trim()).filter(Boolean);
+          rawCats.forEach(catName => {
+            const key = catName.toLowerCase();
+            if (!categoryMap.has(key)) {
+              categoryMap.set(key, {
+                name: catName,
+                slug: encodeURIComponent(key),
+                imageUrl: p.imageUrl || "assets/images/cat-musk.jpg",
+                count: 1
+              });
+            } else {
+              categoryMap.get(key).count++;
+            }
+          });
+        });
+
+        if (categoryMap.size > 0) {
+          categoriesGrid.innerHTML = "";
+          categoryMap.forEach(cat => {
+            const catCard = `
+              <a href="shop.html?cat=${cat.slug}" class="category-card">
+                <div class="category-img-box">
+                  <img src="${cat.imageUrl}" alt="${cat.name} Attar Collection" onerror="this.onerror=null;this.src='assets/images/cat-musk.jpg';">
+                </div>
+                <div class="category-info-bar">
+                  <div>
+                    <h3>${cat.name}</h3>
+                    <p>${cat.count} Fragrance${cat.count === 1 ? '' : 's'}</p>
+                  </div>
+                  <div class="category-circle-arrow" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              </a>
+            `;
+            categoriesGrid.innerHTML += catCard;
+          });
+        }
+      }
+
+      // Render Customer Favourites / Best Sellers from loaded products
+      const container = document.getElementById("index-products-container");
+
       if (!loadedProducts || loadedProducts.length === 0) {
-        container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
+        if (container) {
+          container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
+        }
         return;
       }
 
-      container.innerHTML = "";
+      if (container) {
+        container.innerHTML = "";
 
-      // Pick bestsellers (up to 4 products)
-      const bestsellers = loadedProducts.filter(p => p.isBestseller).slice(0, 4);
-      const productsToDisplay = bestsellers.length >= 4 ? bestsellers : loadedProducts.slice(0, 4);
+        // Pick bestsellers or all available products (up to 4 products)
+        const bestsellers = loadedProducts.filter(p => p.isBestseller);
+        const productsToDisplay = bestsellers.length > 0 ? bestsellers.slice(0, 4) : loadedProducts.slice(0, 4);
 
-      productsToDisplay.forEach((product, idx) => {
-        const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 399, name: "3ml", id: "3ml" };
-        const isBestsellerBadge = idx === 0 || product.isBestseller;
-        const shortDesc = product.description ? (product.description.length > 72 ? product.description.substring(0, 70) + "..." : product.description) : (product.subCategory || "Pure concentrated perfume oil");
+        productsToDisplay.forEach((product, idx) => {
+          const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 399, name: "3ml", id: "3ml" };
+          const isBestsellerBadge = idx === 0 || product.isBestseller;
+          const shortDesc = product.description ? (product.description.length > 72 ? product.description.substring(0, 70) + "..." : product.description) : (product.subCategory || product.category || "Pure concentrated perfume oil");
 
-        const card = `
-              <div class="attar-product-card">
-                ${isBestsellerBadge ? '<span class="card-badge-bestseller">Customer Favourite</span>' : ''}
-                <a href="product.html?id=${product.id}" class="product-img-wrap" aria-label="${product.name}">
-                  <img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='assets/images/prod-oud-royal.jpg';">
-                </a>
-                <div class="product-card-details">
-                  <div class="product-item-meta-row">
-                    <span class="product-bottle-size-badge">${defaultVariation.name} Bottle</span>
-                  </div>
-                  <h3 class="product-item-title">
-                    <a href="product.html?id=${product.id}">${product.name}</a>
-                  </h3>
-                  <div class="product-item-price">₹${defaultVariation.price}</div>
-                  <div class="product-item-subtext">${shortDesc}</div>
-                  
-                  <div class="mt-auto pt-2">
-                    <a href="product.html?id=${product.id}" class="btn-card-select-size" aria-label="Select Size for ${product.name}">
-                      <span>Select Size</span>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                      </svg>
-                    </a>
+          const card = `
+                <div class="attar-product-card">
+                  ${isBestsellerBadge ? '<span class="card-badge-bestseller">Customer Favourite</span>' : ''}
+                  <a href="product.html?id=${product.id}" class="product-img-wrap" aria-label="${product.name}">
+                    <img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='assets/images/prod-oud-royal.jpg';">
+                  </a>
+                  <div class="product-card-details">
+                    <div class="product-item-meta-row">
+                      <span class="product-bottle-size-badge">${defaultVariation.name} Bottle</span>
+                    </div>
+                    <h3 class="product-item-title">
+                      <a href="product.html?id=${product.id}">${product.name}</a>
+                    </h3>
+                    <div class="product-item-price">₹${defaultVariation.price}</div>
+                    <div class="product-item-subtext">${shortDesc}</div>
+                    
+                    <div class="mt-auto pt-2">
+                      <a href="product.html?id=${product.id}" class="btn-card-select-size" aria-label="Select Size for ${product.name}">
+                        <span>Select Size</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="5" y1="12" x2="19" y2="12"></line>
+                          <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            `;
-        container.innerHTML += card;
-      });
+              `;
+          container.innerHTML += card;
+        });
+      }
     });
   </script>
 </body>
