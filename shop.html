@@ -10,6 +10,30 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/premium.css">
+  <style>
+    .combo-filter-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      color: var(--primary-dark);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .combo-filter-btn:hover,
+    .combo-filter-btn.active {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      border-color: var(--primary-dark);
+      box-shadow: 0 4px 14px rgba(7, 30, 24, 0.15);
+    }
+  </style>
 </head>
 
 <body>
@@ -118,13 +142,18 @@
   <!-- Product Grid -->
   <section class="py-5">
     <div class="hero-container">
+      <!-- Category Filter Pills Bar -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-4" id="shop-category-pills">
+        <a href="shop.html" class="combo-filter-btn active" data-cat="all">All Attars</a>
+      </div>
+
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-2 border-bottom">
         <div>
           <span class="fw-bold text-dark small text-uppercase" id="shop-category-heading">Showing All Attars</span>
           <span class="badge bg-light text-dark ms-2" id="shop-filter-badge" style="display: none; border: 1px solid var(--border-subtle);"></span>
         </div>
         <div class="d-flex align-items-center gap-2">
-          <a href="shop.html" id="shop-reset-filter-btn" class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="display: none; font-size: 0.78rem;">Show All</a>
+          <a href="shop.html" id="shop-reset-filter-btn" class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="display: none; font-size: 0.78rem;">Clear Filter</a>
           <span class="text-muted small">Pan-India Express Shipping</span>
         </div>
       </div>
@@ -243,10 +272,12 @@
       const headingEl = document.getElementById("shop-category-heading");
       const badgeEl = document.getElementById("shop-filter-badge");
       const resetBtn = document.getElementById("shop-reset-filter-btn");
+      const pillsContainer = document.getElementById("shop-category-pills");
 
       // Check category from URL query parameters (e.g. ?cat=musk, ?category=Floral)
       const urlParams = new URLSearchParams(window.location.search);
-      const catParam = (urlParams.get("cat") || urlParams.get("category") || "").trim().toLowerCase();
+      const rawCatParam = (urlParams.get("cat") || urlParams.get("category") || "").trim();
+      const catParam = rawCatParam.toLowerCase();
 
       const loadedProducts = await loadProducts();
 
@@ -255,16 +286,39 @@
         return;
       }
 
-      // Filter products by category if cat query is provided
+      // Helper to extract category tokens from product.category string (e.g. "Chocolate, Musk" -> ["chocolate", "musk"])
+      const getProductCategories = (p) => {
+        if (!p || !p.category) return [];
+        return String(p.category)
+          .split(/[,/|]+/)
+          .map(c => c.trim().toLowerCase())
+          .filter(Boolean);
+      };
+
+      // Collect all distinct categories from loaded products for filter pills
+      const allCategories = new Set();
+      loadedProducts.forEach(p => {
+        getProductCategories(p).forEach(c => allCategories.add(c));
+      });
+
+      // Render category filter buttons/pills
+      if (pillsContainer && allCategories.size > 0) {
+        let pillsHtml = `<a href="shop.html" class="combo-filter-btn ${!catParam ? 'active' : ''}">All Attars</a>`;
+        Array.from(allCategories).sort().forEach(catName => {
+          const isActive = catParam && (catParam === catName || catParam.includes(catName) || catName.includes(catParam));
+          const displayName = catName.charAt(0).toUpperCase() + catName.slice(1);
+          pillsHtml += `<a href="shop.html?cat=${encodeURIComponent(catName)}" class="combo-filter-btn ${isActive ? 'active' : ''}">${displayName}</a>`;
+        });
+        pillsContainer.innerHTML = pillsHtml;
+      }
+
+      // Filter products by category strictly against product.category
       let displayProducts = loadedProducts;
       if (catParam) {
         displayProducts = loadedProducts.filter(product => {
-          const cat = (product.category || "").toLowerCase();
-          const name = (product.name || "").toLowerCase();
-          const desc = (product.description || "").toLowerCase();
-          
-          // Match category from spreadsheet (or within name/desc for multi-note categories)
-          return cat.includes(catParam) || name.includes(catParam) || desc.includes(catParam);
+          const cats = getProductCategories(product);
+          // Match if any of the product's categories contains the search term or matches it
+          return cats.some(c => c.includes(catParam) || catParam.includes(c));
         });
 
         // Update heading and badge
@@ -280,7 +334,7 @@
       if (displayProducts.length === 0) {
         container.innerHTML = `
           <div class="col-12 text-center py-5">
-            <p class="text-muted mb-3">No products found matching "${catParam}".</p>
+            <p class="text-muted mb-3">No products found matching "${rawCatParam}".</p>
             <a href="shop.html" class="btn btn-sm btn-dark rounded-pill px-4">View All Attars</a>
           </div>`;
         return;
