@@ -1,7 +1,108 @@
 // Set this to your actual email address where you want to receive admin notifications
 var ADMIN_EMAIL = "attarsahil9999@gmail.com";
 // Set this to your Google Spreadsheet ID (found in the URL of your Sheet)
-var SPREADSHEET_ID = "YOUR_SPREADSHEET_ID_HERE";
+var SPREADSHEET_ID = "1Ck5E2vmMjdgkThpQgMG68sRmwWglVtYaDF2BCJFgv2s";
+var PRODUCT_SPREADSHEET_ID = "1Ck5E2vmMjdgkThpQgMG68sRmwWglVtYaDF2BCJFgv2s"; // Sheet containing products
+
+function doGet(e) {
+  // Add CORS headers
+  var headers = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Content-Type": "application/json"
+  };
+
+  try {
+    if (PRODUCT_SPREADSHEET_ID === "YOUR_SPREADSHEET_ID_HERE") {
+      throw new Error("Spreadsheet ID not configured.");
+    }
+    var sheet = SpreadsheetApp.openById(PRODUCT_SPREADSHEET_ID).getSheetByName("Products");
+    if (!sheet) {
+      sheet = SpreadsheetApp.openById(PRODUCT_SPREADSHEET_ID).getActiveSheet(); // fallback
+    }
+    
+    var data = sheet.getDataRange().getValues();
+    var headersRow = data[0];
+    
+    var products = [];
+    for (var i = 1; i < data.length; i++) {
+      var row = data[i];
+      var rowData = {};
+      for (var j = 0; j < headersRow.length; j++) {
+        rowData[headersRow[j]] = row[j];
+      }
+      
+      // Check Is_Active (default to 1 / active if column is empty or not provided)
+      var isActiveVal = rowData["Is_Active"];
+      var isActive = (isActiveVal === undefined || isActiveVal === null || isActiveVal === "" || isActiveVal == 1 || String(isActiveVal).toLowerCase() === "true");
+      
+      if (isActive && rowData["Name"]) {
+        // Construct variations based on the columns
+        var variations = [];
+        var sizes = [
+          { key: "Price_3ml", name: "3ml" },
+          { key: "Price_6ml", name: "6ml" },
+          { key: "Price_9ml", name: "9ml" },
+          { key: "Price_12ml", name: "12ml" },
+          { key: "Price_50ml", name: "50ml" }
+        ];
+        
+        sizes.forEach(function(size) {
+          if (rowData[size.key] && !isNaN(rowData[size.key])) {
+            variations.push({
+              id: size.name,
+              name: size.name,
+              price: parseFloat(rowData[size.key])
+            });
+          }
+        });
+
+        var rawImageUrl = rowData["Image_URL"] ? String(rowData["Image_URL"]).trim() : "";
+        var imagesList = [];
+        if (rawImageUrl) {
+          var splitUrls = rawImageUrl.split(/[\n,;]+/);
+          splitUrls.forEach(function(u) {
+            var trimmedU = u.trim();
+            if (trimmedU) {
+              var driveMatch = trimmedU.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmedU.match(/id=([a-zA-Z0-9_-]+)/);
+              if (driveMatch && driveMatch[1]) {
+                imagesList.push("https://drive.google.com/thumbnail?id=" + driveMatch[1] + "&sz=w1000");
+              } else if (trimmedU.indexOf("dropbox.com") !== -1) {
+                imagesList.push(trimmedU.replace("dl=0", "raw=1").replace("www.dropbox.com", "dl.dropboxusercontent.com"));
+              } else {
+                imagesList.push(trimmedU);
+              }
+            }
+          });
+        }
+        var formattedImageUrl = imagesList.length > 0 ? imagesList[0] : "";
+
+        products.push({
+          id: rowData["ID"],
+          name: rowData["Name"],
+          category: rowData["Category"],
+          description: rowData["Description"],
+          label: rowData["Name"] ? rowData["Name"].toUpperCase() : "",
+          imageUrl: formattedImageUrl,
+          images: imagesList,
+          variations: variations
+        });
+      }
+    }
+    
+    return ContentService.createTextOutput(JSON.stringify({
+      "status": "success",
+      "data": products
+    })).setMimeType(ContentService.MimeType.JSON);
+    
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      "status": "error",
+      "message": error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
 
 function doPost(e) {
   // Add CORS headers so your frontend can call this script
@@ -48,46 +149,74 @@ function doOptions(e) {
     .setMimeType(ContentService.MimeType.JSON)
     .setHeaders({
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type"
     });
 }
 
 function saveToSheet(order) {
   try {
-    var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getActiveSheet();
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var sheet = ss.getSheetByName("Orders");
+    if (!sheet) {
+      sheet = ss.insertSheet("Orders");
+    }
     
-    // Format items as a readable string
+    // Automatically add header row if the Orders sheet is empty
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        "Order ID",
+        "Date",
+        "Customer Name",
+        "Phone",
+        "Email",
+        "Address",
+        "City",
+        "State",
+        "Pincode",
+        "Items Ordered",
+        "Subtotal",
+        "Discount",
+        "Shipping",
+        "Total",
+        "Payment Method"
+      ]);
+    }
+    
+    // Format items as a readable string with product details & quantity
     var itemsString = "";
-    order.items.forEach(function(item) {
-      var variationStr = item.variationId ? " (" + item.variationId + ")" : "";
-      itemsString += item.id + variationStr + " x" + item.quantity + "\n";
-    });
+    if (order.items && Array.isArray(order.items)) {
+      order.items.forEach(function(item, idx) {
+        var name = item.name || item.id;
+        var variationStr = item.variationId || item.variationName ? " (" + (item.variationName || item.variationId) + ")" : "";
+        var unitPrice = item.price ? " @ ₹" + item.price : "";
+        itemsString += (idx + 1) + ". " + name + variationStr + " x" + item.quantity + unitPrice + "\n";
+      });
+    }
     
-    // Create the row data array matching the 15 columns
+    // Create the row data array matching the columns: Order ID, Date, Name, Phone, Email, Address, City, State, Pincode, Product Details With Quantity, Subtotal, Discount, Shipping, Total, Payment Method
     var rowData = [
-      order.orderId,
-      new Date(order.date).toLocaleString(),
-      order.customer,
+      "#" + order.orderId,
+      order.date ? new Date(order.date).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      order.customer || "",  
+      "'" + (order.phone || ""),
       order.email || "N/A",
-      order.phone,
-      order.address,
-      order.city,
-      order.state,
-      order.pincode,
+      order.address || "",
+      order.city || "",
+      order.state || "",
+      order.pincode || "",
       itemsString.trim(),
-      order.subtotal,
-      order.discount,
-      order.shipping,
-      order.total,
-      order.paymentMethod
+      order.subtotal || "",
+      order.discount || "",
+      order.shipping || "",
+      order.total || "",
+      order.paymentMethod || "Order on WhatsApp"
     ];
     
     // Append the row to the sheet
     sheet.appendRow(rowData);
   } catch(e) {
     console.error("Error saving to sheet: " + e.message);
-    // We swallow the error so it doesn't prevent emails from sending if the sheet fails
   }
 }
 

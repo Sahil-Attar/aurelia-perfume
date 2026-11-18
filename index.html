@@ -1,485 +1,909 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Shop Aurelia — premium fragrances crafted for unforgettable moments." />
-  <title>Aurelia Fragrances | Premium Perfumes in India</title>
-  
+  <meta name="description"
+    content="Scent Aura X — Premium Attar Collection. Pure Fragrance, Lasting Impression. Discover alcohol-free artisanal attars crafted for every mood." />
+  <title>Scent Aura X | Pure Fragrance, Lasting Impression</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    /* Inline specific tweaks for index layout if needed beyond style.css */
-  </style>
+  <link rel="stylesheet" href="assets/css/premium.css">
 </head>
 
 <body>
-  <!-- Top Announcement Bar -->
-  <div class="top-bar">
-    <div class="container d-flex justify-content-between align-items-center">
-      <div class="d-flex gap-3">
-        <span>📞 +91 98765 43210</span>
-        <span class="d-none d-md-inline">✉️ support@aurelia.in</span>
-      </div>
-      <div class="d-flex gap-3 align-items-center">
-        <span class="fw-medium">Free shipping over ₹1,999</span>
-        <a href="#" aria-label="Instagram">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+  <!-- ==========================================
+       SECTION 1: HEADER AND NAVIGATION
+       ========================================== -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Logo / Brand Wordmark -->
+      <a href="index.html" class="brand-wrapper" aria-label="Scent Aura X Home">
+        <svg class="brand-logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M20 2L24.5 13.5L36 18L24.5 22.5L20 34L15.5 22.5L4 18L15.5 13.5L20 2Z" stroke="#D4AF37"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 8C20 8 26 15 26 21C26 24.3137 23.3137 27 20 27C16.6863 27 14 24.3137 14 21C14 15 20 8 20 8Z"
+            fill="#D4AF37" fill-opacity="0.3" stroke="#D4AF37" stroke-width="1.5" />
+          <circle cx="20" cy="20" r="3" fill="#D4AF37" />
+        </svg>
+        <div class="brand-text-block">
+          <span class="brand-title">SCENT AURA X</span>
+          <span class="brand-tagline">PURE FRAGRANCE, LASTING IMPRESSION</span>
+        </div>
+      </a>
+
+      <!-- Center Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="combos.html">Combos</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Right Header Actions (Cart, Mobile Toggle) -->
+      <div class="header-actions">
+        <!-- Cart with Live Count Badge -->
+        <a href="cart.html" class="header-icon-btn position-relative" aria-label="Shopping Cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
+          <span id="cart-count-badge" class="cart-counter">0</span>
+        </a>
+
+        <!-- Mobile Navigation Menu Toggle -->
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle-btn"
+          aria-label="Open mobile navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-header">
+        <div class="d-flex align-items-center gap-2">
+          <svg class="brand-logo-icon" viewBox="0 0 40 40" fill="none" style="width: 24px; height: 24px;"
+            aria-hidden="true">
+            <path d="M20 2L24.5 13.5L36 18L24.5 22.5L20 34L15.5 22.5L4 18L15.5 13.5L20 2Z" stroke="#D4AF37"
+              stroke-width="2" />
+            <path d="M20 8C20 8 26 15 26 21C26 24.3137 23.3137 27 20 27C16.6863 27 14 24.3137 14 21C14 15 20 8 20 8Z"
+              fill="#D4AF37" fill-opacity="0.3" stroke="#D4AF37" stroke-width="1.5" />
+          </svg>
+          <span class="brand-title" style="font-size: 1.05rem;">SCENT AURA X</span>
+        </div>
+        <button type="button" class="mobile-nav-close" id="mobile-nav-close-btn"
+          aria-label="Close navigation menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="active"><span>Home</span> &rarr;</a></li>
+        <li><a href="shop.html"><span>Shop</span> &rarr;</a></li>
+        <li><a href="combos.html"><span>Combos</span> &rarr;</a></li>
+        <li><a href="about.html"><span>About</span> &rarr;</a></li>
+        <li><a href="contact.html"><span>Contact</span> &rarr;</a></li>
+      </ul>
+      <div class="mt-auto pt-4 border-top border-secondary">
+        <a href="cart.html" class="btn btn-sm w-100 py-2 rounded-pill fw-bold"
+          style="background: var(--gold-accent); color: var(--primary-dark);">
+          View Cart (<span class="mobile-drawer-cart-count">0</span>)
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Main Header -->
-  <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container d-flex justify-content-between align-items-center">
-      
-      <!-- Logo -->
-      <a class="navbar-brand brand mb-0" href="/">AURELIA</a>
-      
-      <!-- Center Links -->
-      <div class="d-none d-lg-flex gap-4">
-        <a class="nav-link text-decoration-none" href="/">Home</a>
-        <a class="nav-link text-decoration-none" href="shop">Shop</a>
-        <a class="nav-link text-decoration-none" href="#reviews">Reviews</a>
-        <a class="nav-link text-decoration-none" href="#footer">Contact</a>
+  <!-- ==========================================
+       SECTION 2: HERO BANNER
+       ========================================== -->
+  <section class="hero-section hero-banner-scent">
+    <div class="hero-container">
+      <!-- Hero Text Content positioned on the atmospheric left area of the panoramic scene -->
+      <div class="hero-text-content">
+        <div class="hero-subtitle-eyebrow">PREMIUM ATTARS FOR EVERY YOU</div>
+        <h1 class="hero-title">Find Your<br>Signature Scent</h1>
+        <p class="hero-description">
+          Explore beautiful attars for everyday wear, special occasions, and gifting. Discover your next favourite
+          fragrance at a price you'll love.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="shop.html" class="btn-banner-gold">
+            <span>Shop All Attars</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#customer-favourites" class="btn-banner-outline">
+            <span>Explore Best Sellers</span>
+          </a>
+        </div>
+
+        <!-- Four Benefit Labels matching reference design -->
+        <div class="hero-badges-row banner-badges-row">
+          <div class="hero-badge-item">
+            <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+            <span class="hero-badge-title">Curated Fragrances</span>
+          </div>
+
+          <div class="hero-badge-item">
+            <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3h12l4 6-10 13L2 9Z" />
+              <path d="M11 3 8 9l4 13 4-13-3-6" />
+              <path d="M2 9h20" />
+            </svg>
+            <span class="hero-badge-title">Premium Quality</span>
+          </div>
+
+          <div class="hero-badge-item">
+            <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <span class="hero-badge-title">Shipping Across India</span>
+          </div>
+
+          <div class="hero-badge-item">
+            <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span class="hero-badge-title">Secure Payments</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 3: SHOP BY FRAGRANCE TYPE
+       ========================================== -->
+  <section class="categories-section">
+    <div class="hero-container">
+      <div class="section-top-link-row">
+        <div>
+          <span class="section-label-gold">SHOP BY FRAGRANCE TYPE</span>
+          <h2 class="section-main-title">Shop by Fragrance Type</h2>
+          <p class="text-muted small mb-0" style="font-size: 0.95rem;">Choose a fragrance family that matches your mood.
+          </p>
+        </div>
+        <a href="shop.html" class="view-all-link">
+          <span>View All</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
       </div>
 
-      <!-- Right Actions -->
-      <div class="d-flex align-items-center gap-3">
-        <!-- Search -->
-        <div class="d-none d-md-flex align-items-center position-relative">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="position-absolute ms-3" style="color: var(--muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" class="search-input ps-5" placeholder="Search perfumes...">
-        </div>
-        
-        <!-- Cart -->
-        <a class="text-dark text-decoration-none position-relative ms-2" href="cart">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-          <span id="cart-count-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--coral); font-size: 0.7rem; padding: 0.25em 0.5em;">0</span>
+      <div class="categories-grid">
+        <!-- Card 1: Fresh & Citrus -->
+        <a href="shop.html?cat=citrus" class="category-card">
+          <div class="category-img-box">
+            <img src="assets/images/cat-citrus.jpg" alt="Fresh & Citrus Attar Collection">
+          </div>
+          <div class="category-info-bar">
+            <div>
+              <h3>Fresh &amp; Citrus</h3>
+              <p>Bright and Refreshing</p>
+            </div>
+            <div class="category-circle-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2: Musk & Clean -->
+        <a href="shop.html?cat=musk" class="category-card">
+          <div class="category-img-box">
+            <img src="assets/images/cat-musk.jpg" alt="Musk & Clean Attar Collection">
+          </div>
+          <div class="category-info-bar">
+            <div>
+              <h3>Musk &amp; Clean</h3>
+              <p>Soft and Comforting</p>
+            </div>
+            <div class="category-circle-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3: Oud & Woody -->
+        <a href="shop.html?cat=oud" class="category-card">
+          <div class="category-img-box">
+            <img src="assets/images/cat-oud.jpg" alt="Oud & Woody Attar Collection">
+          </div>
+          <div class="category-info-bar">
+            <div>
+              <h3>Oud &amp; Woody</h3>
+              <p>Deep and Rich</p>
+            </div>
+            <div class="category-circle-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4: Sweet & Warm -->
+        <a href="shop.html?cat=floral" class="category-card">
+          <div class="category-img-box">
+            <img src="assets/images/cat-floral.jpg" alt="Sweet & Warm Attar Collection">
+          </div>
+          <div class="category-info-bar">
+            <div>
+              <h3>Sweet &amp; Warm</h3>
+              <p>Sweet and Inviting</p>
+            </div>
+            <div class="category-circle-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </div>
         </a>
       </div>
     </div>
-  </nav>
+  </section>
 
-  <!-- Hero Section -->
-  <section class="container my-4">
-    <div class="hero-wrapper p-4 p-md-5">
-      <div class="row align-items-center hero">
-        <!-- Left Content -->
-        <div class="col-lg-5 ps-lg-5 mb-5 mb-lg-0 text-center text-lg-start">
-          <span class="eyebrow mb-3">NEW COLLECTION</span>
-          <h1 class="mb-4">The Essence of Elegance</h1>
-          <p class="hero-copy mb-5 mx-auto mx-lg-0">Discover our signature line of handcrafted perfumes. Blended with pure ingredients to create unforgettable impressions.</p>
-          
-          <a href="shop" class="btn-primary w-100 text-center fs-5 mb-5" style="max-width: 350px;">Shop Now</a>
-          
-          <div class="d-flex gap-4 justify-content-center justify-content-lg-start">
-            <div>
-              <div class="fs-4 fw-bold" style="color: var(--slate);">50K+</div>
-              <div class="small text-muted">Happy Customers</div>
-            </div>
-            <div style="border-left: 1px solid #e2e8f0;"></div>
-            <div>
-              <div class="fs-4 fw-bold" style="color: var(--slate);">4.9/5</div>
-              <div class="small text-muted">Average Rating</div>
-            </div>
-          </div>
+  <!-- ==========================================
+       SECTION 4: BEST SELLERS / CUSTOMER FAVOURITES
+       ========================================== -->
+  <section id="customer-favourites" class="bestsellers-section">
+    <div class="hero-container">
+      <div class="section-center-header">
+        <span class="section-label-gold">CUSTOMER FAVOURITES</span>
+        <h2 class="section-main-title">Customer Favourites</h2>
+        <p class="text-muted small" style="font-size: 0.95rem; margin-top: 6px;">Our most loved attars, chosen by
+          fragrance enthusiasts.</p>
+        <div class="ornament-divider">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
+          </svg>
+          <span></span>
         </div>
-        
-        <!-- Right Visual -->
-        <div class="col-lg-6 offset-lg-1">
-          <div class="bottle-stage">
-            <div class="floating-badge" style="top: 20px; right: 20px;">🎉 Up to 50% OFF</div>
-            <div class="floating-badge" style="bottom: 40px; left: -20px; animation-delay: 2s;">📦 Free Shipping</div>
-            
-            <div class="bottle" data-label="SIGNATURE"></div>
-          </div>
-        </div>
+      </div>
+
+      <div class="d-flex justify-content-end mb-4">
+        <a href="shop.html" class="view-all-link">
+          <span>View All Best Sellers</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Up to 4 actual products in responsive product grid -->
+      <div class="products-grid-row" id="index-products-container">
+        <!-- Populated dynamically from actual product catalogue by JS -->
       </div>
     </div>
   </section>
 
-  <!-- Features Grid -->
-  <section class="container py-5 my-3">
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-3">
-        <div class="d-flex align-items-center p-3 border rounded-4 h-100" style="background: white; border-color: rgba(0,0,0,0.08) !important;">
-          <div class="rounded-4 d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 56px; height: 56px; background: #FEF2F2; color: #EF4444;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-          </div>
-          <div>
-            <h4 class="h6 fw-bold mb-1 text-dark" style="font-size: 0.95rem;">Free Shipping</h4>
-            <p class="small text-muted mb-0 lh-sm" style="font-size: 0.8rem;">Free express delivery on all orders over ₹1,999.</p>
-          </div>
+  <!-- ==========================================
+       SECTION 5: MINI ATTARS AND COMBO OFFERS
+       IMPORTANT: ONLY TWO PROMOTIONAL CARDS (GIFT SETS FULLY REMOVED)
+       ========================================== -->
+  <section class="promo-cards-section">
+    <div class="hero-container">
+      <div class="section-center-header">
+        <span class="section-label-gold">FEATURED SELECTIONS</span>
+        <h2 class="section-main-title">Your Next Favourite Scent Starts Here</h2>
+        <p class="text-muted small" style="font-size: 0.95rem; margin-top: 6px;">Discover mini attars, budget-friendly
+          options and curated combos.</p>
+        <div class="ornament-divider">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
+          </svg>
+          <span></span>
         </div>
       </div>
-      
-      <div class="col-md-6 col-lg-3">
-        <div class="d-flex align-items-center p-3 border rounded-4 h-100" style="background: white; border-color: rgba(0,0,0,0.08) !important;">
-          <div class="rounded-4 d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 56px; height: 56px; background: #ECFDF5; color: #10B981;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+
+      <div class="promo-cards-grid">
+        <!-- Card 1: Mini Attars -->
+        <a href="shop.html" class="promo-card">
+          <div class="promo-card-img-wrap">
+            <img src="assets/images/prod-white-musk.jpg" alt="Mini Attars Scent Aura X">
+            <span class="promo-card-badge">Pocket Friendly • 3ml</span>
           </div>
-          <div>
-            <h4 class="h6 fw-bold mb-1 text-dark" style="font-size: 0.95rem;">Secure Payments</h4>
-            <p class="small text-muted mb-0 lh-sm" style="font-size: 0.8rem;">256-bit encrypted checkout you can trust.</p>
+          <div class="promo-card-content">
+            <h3 class="promo-card-title">Mini Attars</h3>
+            <p class="promo-card-desc">Try our favourites in small sizes.</p>
+            <span class="promo-card-btn">
+              <span>Shop Mini Attars</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
           </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6 col-lg-3">
-        <div class="d-flex align-items-center p-3 border rounded-4 h-100" style="background: white; border-color: rgba(0,0,0,0.08) !important;">
-          <div class="rounded-4 d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 56px; height: 56px; background: #EFF6FF; color: #3B82F6;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+        </a>
+
+        <!-- Card 2: Combo Packs -->
+        <a href="combos.html" class="promo-card">
+          <div class="promo-card-img-wrap">
+            <img src="assets/images/prod-oud-royal.jpg" alt="Combo Packs Scent Aura X">
+            <span class="promo-card-badge">Curated Sets</span>
           </div>
-          <div>
-            <h4 class="h6 fw-bold mb-1 text-dark" style="font-size: 0.95rem;">Easy Returns</h4>
-            <p class="small text-muted mb-0 lh-sm" style="font-size: 0.8rem;">30-day hassle-free returns, money back guaranteed.</p>
+          <div class="promo-card-content">
+            <h3 class="promo-card-title">Combo Packs</h3>
+            <p class="promo-card-desc">Discover more fragrances together and explore available bundle offers.</p>
+            <span class="promo-card-btn">
+              <span>Shop Combos</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
           </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6 col-lg-3">
-        <div class="d-flex align-items-center p-3 border rounded-4 h-100" style="background: white; border-color: rgba(0,0,0,0.08) !important;">
-          <div class="rounded-4 d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 56px; height: 56px; background: #F5F3FF; color: #8B5CF6;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
-          </div>
-          <div>
-            <h4 class="h6 fw-bold mb-1 text-dark" style="font-size: 0.95rem;">24/7 Support</h4>
-            <p class="small text-muted mb-0 lh-sm" style="font-size: 0.8rem;">Real humans, ready to help any time of day.</p>
-          </div>
-        </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Bestsellers Section -->
-  <section class="container py-5 my-4">
-    <div class="text-center mb-5">
-      <span class="eyebrow mb-2">TRENDING NOW</span>
-      <h2 class="display-5 section-title">Bestsellers This Week</h2>
-    </div>
+  <!-- ==========================================
+       SECTION 6: FRAGRANCE DISCOVERY AND BUYING GUIDE
+       ========================================== -->
+  <section class="guide-section">
+    <div class="hero-container">
+      <div class="guide-grid">
+        <!-- Left Column: Fragrance Occasions -->
+        <div class="guide-column-card">
+          <span class="section-label-gold">FRAGRANCE OCCASIONS</span>
+          <h2 class="guide-col-heading">Find a Fragrance That Matches Your Mood</h2>
+          <p class="guide-col-desc">Explore fragrance notes and discover what suits you.</p>
 
-    <div class="row g-4">
-      <!-- Product 1 -->
-      <div class="col-md-6 col-lg-3">
-        <article class="product-card">
-          <a href="product?id=aurelia-noir" class="text-decoration-none">
-            <div class="product-visual">
-              <span class="sale-badge">Hot</span>
-              <div class="mini-bottle" data-label="NOIR"></div>
-            </div>
-          </a>
-          <div class="p-4 flex-grow-1 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <div class="small text-uppercase text-muted">Woody</div>
-              <div class="stars">★★★★★ <span class="text-muted small">(124)</span></div>
-            </div>
-            <a href="product?id=aurelia-noir" class="text-decoration-none text-dark">
-              <h3 class="h5 mb-3 fw-bold">Aurelia Noir</h3>
+          <div class="guide-items-list" id="index-occasions-list">
+            <!-- Occasion 1 -->
+            <a href="shop.html?cat=musk" class="guide-item">
+              <div class="guide-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+              </div>
+              <div class="guide-item-text">
+                <strong>Musk &amp; Clean</strong>
+                <span>Soft &amp; Long Lasting</span>
+              </div>
             </a>
-            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top" style="border-color: #f1f5f9 !important;">
-              <strong class="fs-5 text-dark fw-bold">From ₹799</strong>
-            </div>
-            <a href="product?id=aurelia-noir" class="btn-primary w-100 text-center mt-3 py-2">Select Size</a>
-          </div>
-        </article>
-      </div>
 
-      <!-- Product 2 -->
-      <div class="col-md-6 col-lg-3">
-        <article class="product-card">
-          <a href="product?id=aurelia-musk" class="text-decoration-none">
-            <div class="product-visual">
-              <div class="mini-bottle" data-label="MUSK"></div>
-            </div>
-          </a>
-          <div class="p-4 flex-grow-1 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <div class="small text-uppercase text-muted">Musk</div>
-              <div class="stars">★★★★☆ <span class="text-muted small">(89)</span></div>
-            </div>
-            <a href="product?id=aurelia-musk" class="text-decoration-none text-dark">
-              <h3 class="h5 mb-3 fw-bold">Aurelia Musk</h3>
+            <!-- Occasion 2 -->
+            <a href="shop.html?cat=floral" class="guide-item">
+              <div class="guide-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                  </path>
+                </svg>
+              </div>
+              <div class="guide-item-text">
+                <strong>Floral &amp; Sweet</strong>
+                <span>Fresh &amp; Inviting</span>
+              </div>
             </a>
-            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top" style="border-color: #f1f5f9 !important;">
-              <strong class="fs-5 text-dark fw-bold">From ₹699</strong>
-            </div>
-            <a href="product?id=aurelia-musk" class="btn-primary w-100 text-center mt-3 py-2">Select Size</a>
-          </div>
-        </article>
-      </div>
 
-      <!-- Product 3 -->
-      <div class="col-md-6 col-lg-3">
-        <article class="product-card">
-          <a href="product?id=aurelia-oud" class="text-decoration-none">
-            <div class="product-visual">
-              <span class="sale-badge" style="background: var(--slate);">Premium</span>
-              <div class="mini-bottle" data-label="OUD"></div>
-            </div>
-          </a>
-          <div class="p-4 flex-grow-1 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <div class="small text-uppercase text-muted">Oud</div>
-              <div class="stars">★★★★★ <span class="text-muted small">(210)</span></div>
-            </div>
-            <a href="product?id=aurelia-oud" class="text-decoration-none text-dark">
-              <h3 class="h5 mb-3 fw-bold">Aurelia Oud</h3>
+            <!-- Occasion 3 -->
+            <a href="shop.html?cat=chocolate" class="guide-item">
+              <div class="guide-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <div class="guide-item-text">
+                <strong>Chocolate &amp; Earthy</strong>
+                <span>Warm &amp; Comforting</span>
+              </div>
             </a>
-            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top" style="border-color: #f1f5f9 !important;">
-              <strong class="fs-5 text-dark fw-bold">From ₹999</strong>
-            </div>
-            <a href="product?id=aurelia-oud" class="btn-primary w-100 text-center mt-3 py-2">Select Size</a>
-          </div>
-        </article>
-      </div>
 
-      <!-- Product 4 -->
-      <div class="col-md-6 col-lg-3">
-        <article class="product-card">
-          <a href="product?id=aurelia-citrus" class="text-decoration-none">
-            <div class="product-visual">
-              <span class="sale-badge">-20%</span>
-              <div class="mini-bottle" data-label="CITRUS"></div>
-            </div>
-          </a>
-          <div class="p-4 flex-grow-1 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <div class="small text-uppercase text-muted">Fresh</div>
-              <div class="stars">★★★★☆ <span class="text-muted small">(67)</span></div>
-            </div>
-            <a href="product?id=aurelia-citrus" class="text-decoration-none text-dark">
-              <h3 class="h5 mb-3 fw-bold">Aurelia Citrus</h3>
+            <!-- Occasion 4 -->
+            <a href="shop.html?cat=woody" class="guide-item">
+              <div class="guide-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                  </polygon>
+                </svg>
+              </div>
+              <div class="guide-item-text">
+                <strong>Woody &amp; Aquatic</strong>
+                <span>Deep &amp; Elegant</span>
+              </div>
             </a>
-            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top" style="border-color: #f1f5f9 !important;">
-              <strong class="fs-5 text-dark fw-bold">From ₹649</strong>
-            </div>
-            <a href="product?id=aurelia-citrus" class="btn-primary w-100 text-center mt-3 py-2">Select Size</a>
           </div>
-        </article>
-      </div>
-    </div>
-    
-    <div class="text-center mt-5">
-      <a href="shop" class="btn-outline">View All Perfumes</a>
-    </div>
-  </section>
 
-  <!-- Promo Banner -->
-  <section class="container my-5">
-    <div class="promo-banner p-5 text-center">
-      <span class="eyebrow text-white border-white mb-3" style="background: rgba(255,255,255,0.1);">LIMITED TIME OFFER</span>
-      <h2 class="display-4 section-title mb-4">Summer Sale Up to 50% Off</h2>
-      <p class="fs-5 text-white-50 mb-5 max-w-lg mx-auto">Refresh your scent wardrobe with our exclusive summer collection. Use code SUMMER50 at checkout.</p>
-      <a href="shop" class="btn-primary fs-5 px-5">Shop Sale</a>
-    </div>
-  </section>
-
-  <!-- Reviews -->
-  <section id="reviews" class="container py-5 my-4">
-    <div class="text-center mb-5">
-      <span class="eyebrow d-inline-flex align-items-center justify-content-center mb-3 text-uppercase fw-bold" style="letter-spacing: 2px;">
-        <span style="width: 25px; height: 1.5px; background: var(--coral); margin-right: 12px;"></span>
-        TESTIMONIALS
-      </span>
-      <h2 class="display-5 fw-bold text-dark">Loved by thousands of <span class="fst-italic fw-normal font-serif" style="font-family: 'Playfair Display', serif;">happy</span> customers</h2>
-      <p class="text-muted fs-5 mt-3">Don't just take our word for it — here's what real shoppers say about their Aurelia experience.</p>
-    </div>
-    
-    <div class="row g-4">
-      <!-- Col 1: Summary Card -->
-      <div class="col-lg-4">
-        <div class="review-summary-card h-100 p-4 p-md-5 d-flex flex-column" style="background: var(--cream); border-radius: 32px;">
-          <div class="d-flex align-items-baseline mb-2">
-            <span class="display-3 fw-bold text-dark" style="letter-spacing: -2px;">4.9</span>
-            <span class="fs-4 text-muted fw-bold">/5</span>
-          </div>
-          <div class="stars fs-5 mb-2" style="color: #FBBF24;">★★★★★</div>
-          <p class="small text-muted mb-4">Based on <strong>12,480</strong> verified reviews</p>
-          
-          <div class="rating-bars mb-4 flex-grow-1 mt-3">
-            <!-- Bars -->
-            <div class="d-flex align-items-center mb-2">
-              <span class="small fw-bold me-2" style="width: 20px; color: var(--slate);">5★</span>
-              <div class="progress flex-grow-1 mx-2 overflow-visible" style="height: 6px; background: #e2e8f0; border-radius: 10px;">
-                <div class="progress-bar rounded-pill" style="width: 86%; background-color: #FBBF24;"></div>
-              </div>
-              <span class="small text-muted" style="width: 35px; text-align: right;">86%</span>
-            </div>
-            <div class="d-flex align-items-center mb-2">
-              <span class="small fw-bold me-2" style="width: 20px; color: var(--slate);">4★</span>
-              <div class="progress flex-grow-1 mx-2 overflow-visible" style="height: 6px; background: #e2e8f0; border-radius: 10px;">
-                <div class="progress-bar rounded-pill" style="width: 10%; background-color: #FBBF24;"></div>
-              </div>
-              <span class="small text-muted" style="width: 35px; text-align: right;">10%</span>
-            </div>
-            <div class="d-flex align-items-center mb-2">
-              <span class="small fw-bold me-2" style="width: 20px; color: var(--slate);">3★</span>
-              <div class="progress flex-grow-1 mx-2 overflow-visible" style="height: 6px; background: #e2e8f0; border-radius: 10px;">
-                <div class="progress-bar rounded-pill" style="width: 3%; background-color: #FBBF24;"></div>
-              </div>
-              <span class="small text-muted" style="width: 35px; text-align: right;">3%</span>
-            </div>
-            <div class="d-flex align-items-center mb-2">
-              <span class="small fw-bold me-2" style="width: 20px; color: var(--slate);">2★</span>
-              <div class="progress flex-grow-1 mx-2 overflow-visible" style="height: 6px; background: #e2e8f0; border-radius: 10px;">
-                <div class="progress-bar rounded-pill" style="width: 1%; background-color: #FBBF24;"></div>
-              </div>
-              <span class="small text-muted" style="width: 35px; text-align: right;">1%</span>
-            </div>
-            <div class="d-flex align-items-center">
-              <span class="small fw-bold me-2" style="width: 20px; color: var(--slate);">1★</span>
-              <div class="progress flex-grow-1 mx-2 overflow-visible" style="height: 6px; background: #e2e8f0; border-radius: 10px;">
-                <div class="progress-bar rounded-pill" style="width: 0%; background-color: #FBBF24;"></div>
-              </div>
-              <span class="small text-muted" style="width: 35px; text-align: right;">0%</span>
-            </div>
-          </div>
-          
-          <div class="d-flex align-items-center border-top border-bottom py-4 mb-4" style="border-color: rgba(0,0,0,0.05) !important;">
-            <div class="bg-success text-white rounded p-1 me-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </div>
-            <div>
-              <div class="fw-bold text-dark">Rated Excellent</div>
-              <div class="small text-muted">On Trustpilot & Google Reviews</div>
-            </div>
-          </div>
-          
-          <button class="btn btn-dark w-100 rounded-pill py-3 fs-6 fw-bold" style="background: var(--slate); border: none;">Write a review</button>
+          <a href="shop.html" class="btn-hero-primary align-self-start">
+            <span>Explore by Occasion</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
-      </div>
-      
-      <!-- Col 2 & 3: Reviews Grid -->
-      <div class="col-lg-8">
-        <div class="row g-4 h-100">
-          <!-- Card 1 -->
-          <div class="col-md-6">
-            <div class="h-100 p-4 border rounded-4 d-flex flex-column position-relative" style="background: white; border-color: rgba(0,0,0,0.08) !important;">
-              <div class="position-absolute" style="top: 20px; right: 20px; color: rgba(242, 101, 34, 0.1); font-size: 4rem; line-height: 1; font-family: serif; font-style: italic;">"</div>
-              <div class="stars mb-3" style="color: #FBBF24;">★★★★★</div>
-              <p class="text-muted mb-4 flex-grow-1" style="font-size: 0.95rem; line-height: 1.6;">"The Aurelia Noir is unreal. I've bought perfumes twice the price that don't last half as long. Delivery took just two days. Aurelia is now my go-to store."</p>
-              <div class="mb-4">
-                <span class="badge rounded-pill bg-light text-dark border py-2 px-3 fw-normal text-muted" style="font-size: 0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Aurelia Noir</span>
+
+        <!-- Right Column: How to Choose the Right Attar? -->
+        <div class="guide-column-card">
+          <span class="section-label-gold">BUYING GUIDE</span>
+          <h2 class="guide-col-heading">How to Choose the Right Attar?</h2>
+          <p class="guide-col-desc">A simple guide to help you find your perfect scent.</p>
+
+          <div class="guide-items-list">
+            <!-- Tip 1 -->
+            <div class="guide-item">
+              <div class="guide-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
               </div>
-              <div class="d-flex align-items-center gap-3">
-                <img src="https://ui-avatars.com/api/?name=Sophie+Bennett&background=e2e8f0&color=0f172a&rounded=true" width="45" height="45" alt="Avatar">
-                <div>
-                  <div class="fw-bold text-dark" style="font-size: 0.9rem;">Sophie Bennett</div>
-                  <div class="small fw-medium" style="color: #10B981;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="me-1"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Verified Buyer · London, UK</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Card 2 -->
-          <div class="col-md-6">
-            <div class="h-100 p-4 border rounded-4 d-flex flex-column position-relative" style="background: white; border-color: rgba(0,0,0,0.08) !important;">
-              <div class="position-absolute" style="top: 20px; right: 20px; color: rgba(242, 101, 34, 0.1); font-size: 4rem; line-height: 1; font-family: serif; font-style: italic;">"</div>
-              <div class="stars mb-3" style="color: #FBBF24;">★★★★★</div>
-              <p class="text-muted mb-4 flex-grow-1" style="font-size: 0.95rem; line-height: 1.6;">"Returned a size that didn't fit (gift box) and had a full refund within 48 hours, no questions asked. Customer service here actually feels human."</p>
-              <div class="mb-4">
-                <span class="badge rounded-pill bg-light text-dark border py-2 px-3 fw-normal text-muted" style="font-size: 0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Gift Set Collection</span>
-              </div>
-              <div class="d-flex align-items-center gap-3">
-                <img src="https://ui-avatars.com/api/?name=Marcus+Reid&background=e2e8f0&color=0f172a&rounded=true" width="45" height="45" alt="Avatar">
-                <div>
-                  <div class="fw-bold text-dark" style="font-size: 0.9rem;">Marcus Reid</div>
-                  <div class="small fw-medium" style="color: #10B981;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="me-1"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Verified Buyer · Austin, TX</div>
-                </div>
+              <div class="guide-item-text">
+                <strong>Explore fragrance families</strong>
+                <span>Start with the scents you naturally enjoy.</span>
               </div>
             </div>
-          </div>
-          
-          <!-- Card 3 -->
-          <div class="col-md-6">
-            <div class="h-100 p-4 border rounded-4 d-flex flex-column position-relative" style="background: white; border-color: rgba(0,0,0,0.08) !important;">
-              <div class="position-absolute" style="top: 20px; right: 20px; color: rgba(242, 101, 34, 0.1); font-size: 4rem; line-height: 1; font-family: serif; font-style: italic;">"</div>
-              <div class="stars mb-3" style="color: #FBBF24;">★★★★★</div>
-              <p class="text-muted mb-4 flex-grow-1" style="font-size: 0.95rem; line-height: 1.6;">"Beautifully packaged, fast shipping, and the bottle quality is honestly better than in the photos. Already planning my next order."</p>
-              <div class="mb-4">
-                <span class="badge rounded-pill bg-light text-dark border py-2 px-3 fw-normal text-muted" style="font-size: 0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Aurelia Oud</span>
+
+            <!-- Tip 2 -->
+            <div class="guide-item">
+              <div class="guide-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
               </div>
-              <div class="d-flex align-items-center gap-3">
-                <img src="https://ui-avatars.com/api/?name=Daniel+Okafor&background=e2e8f0&color=0f172a&rounded=true" width="45" height="45" alt="Avatar">
-                <div>
-                  <div class="fw-bold text-dark" style="font-size: 0.9rem;">Daniel Okafor</div>
-                  <div class="small fw-medium" style="color: #10B981;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="me-1"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Verified Buyer · Toronto, CA</div>
-                </div>
+              <div class="guide-item-text">
+                <strong>Read fragrance notes</strong>
+                <span>Understand the top, heart, and base notes.</span>
               </div>
             </div>
-          </div>
-          
-          <!-- Card 4 -->
-          <div class="col-md-6">
-            <div class="h-100 p-4 border rounded-4 d-flex flex-column position-relative" style="background: white; border-color: rgba(0,0,0,0.08) !important;">
-              <div class="position-absolute" style="top: 20px; right: 20px; color: rgba(242, 101, 34, 0.1); font-size: 4rem; line-height: 1; font-family: serif; font-style: italic;">"</div>
-              <div class="stars mb-3" style="color: #FBBF24;">★★★★☆</div>
-              <p class="text-muted mb-4 flex-grow-1" style="font-size: 0.95rem; line-height: 1.6;">"I love that everything is curated — no endless scrolling through junk. Every single product I've bought has been a keeper. Wish they shipped faster!"</p>
-              <div class="mb-4">
-                <span class="badge rounded-pill bg-light text-dark border py-2 px-3 fw-normal text-muted" style="font-size: 0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Aurelia Citrus</span>
+
+            <!-- Tip 3 -->
+            <div class="guide-item">
+              <div class="guide-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
               </div>
-              <div class="d-flex align-items-center gap-3">
-                <img src="https://ui-avatars.com/api/?name=Elena+Marsh&background=e2e8f0&color=0f172a&rounded=true" width="45" height="45" alt="Avatar">
-                <div>
-                  <div class="fw-bold text-dark" style="font-size: 0.9rem;">Elena Marsh</div>
-                  <div class="small fw-medium" style="color: #10B981;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="me-1"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Verified Buyer · Sydney, AU</div>
-                </div>
+              <div class="guide-item-text">
+                <strong>Try a smaller size</strong>
+                <span>Begin with a mini attar if you're new.</span>
+              </div>
+            </div>
+
+            <!-- Tip 4 -->
+            <div class="guide-item">
+              <div class="guide-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="guide-item-text">
+                <strong>Choose for the occasion</strong>
+                <span>Select a fragrance that suits the moment.</span>
               </div>
             </div>
           </div>
 
+          <a href="shop.html" class="btn-hero-secondary align-self-start">
+            <span>Start Exploring</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer id="footer" class="footer mt-5">
-    <div class="container">
-      <div class="row g-4 mb-5">
-        <div class="col-lg-4 pe-lg-5">
-          <div class="brand text-white fs-3 mb-4">AURELIA</div>
-          <p class="text-white-50 mb-4">Premium handcrafted fragrances designed to make unforgettable impressions. Made with love in India.</p>
-          <div class="d-flex gap-3">
-            <a href="#" class="text-white"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="#" class="text-white"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
-            <a href="#" class="text-white"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+  <!-- ==========================================
+       SECTION 7: WHY SHOP WITH SCENT AURA X?
+       ========================================== -->
+  <section id="about-story" class="why-shop-section">
+    <div class="hero-container">
+      <div class="section-center-header">
+        <span class="section-label-gold" style="color: var(--gold-accent);">THE SCENT AURA X PROMISE</span>
+        <h2 class="section-main-title" style="color: #FFFFFF;">A Better Way to Discover Fragrances</h2>
+        <p style="color: #D3DDD8; font-size: 0.95rem; margin-top: 6px;">Quality products, clear information, and a
+          smooth shopping experience.</p>
+        <div class="ornament-divider">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
+          </svg>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="why-shop-grid">
+        <!-- Benefit 1 -->
+        <div class="why-shop-card">
+          <div class="why-shop-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
+              <line x1="12" y1="6" x2="12" y2="8"></line>
+              <line x1="12" y1="16" x2="12" y2="18"></line>
+            </svg>
+          </div>
+          <h3>Affordable Fragrances</h3>
+          <p>Explore options at different price points.</p>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div class="why-shop-card">
+          <div class="why-shop-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <h3>Clear Product Information</h3>
+          <p>Know what you're buying.</p>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="why-shop-card">
+          <div class="why-shop-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <h3>Shipping Across India</h3>
+          <p>Check available delivery options.</p>
+        </div>
+
+        <!-- Benefit 4 -->
+        <div class="why-shop-card">
+          <div class="why-shop-icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3>Customer Support</h3>
+          <p>Get help before placing an order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 8: FRAGRANCE DISCOVERY & ARTISANAL NOTES
+       (Neutral Product Education & Discovery Guidance)
+       ========================================== -->
+  <section class="discovery-notes-section">
+    <div class="hero-container">
+      <div class="section-center-header">
+        <span class="section-label-gold">FRAGRANCE CRAFT</span>
+        <h2 class="section-main-title">Pure Artisanal Concentrates</h2>
+        <p class="text-muted small" style="font-size: 0.95rem; margin-top: 6px;">Understanding traditional attar oils
+          and how they evolve throughout the day.</p>
+        <div class="ornament-divider">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
+          </svg>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="discovery-notes-grid">
+        <div class="discovery-note-card">
+          <span class="discovery-note-badge">Zero Alcohol</span>
+          <h3>100% Pure Perfume Oil</h3>
+          <p>Attars are pure fragrance extracts blended into fine botanical bases without harsh alcohol solvents,
+            providing a rich and intimate scent bubble that stays close to your pulse points.</p>
+        </div>
+
+        <div class="discovery-note-card">
+          <span class="discovery-note-badge">Natural Evolution</span>
+          <h3>Layered Dry Down</h3>
+          <p>Because there is no flash-evaporating alcohol, pure perfume oils unfurl slowly with your natural body heat,
+            revealing fresh top notes first, followed by soothing heart florals and deep wood bases.</p>
+        </div>
+
+        <div class="discovery-note-card">
+          <span class="discovery-note-badge">Direct Application</span>
+          <h3>How to Apply</h3>
+          <p>Roll a small drop onto your inner wrists, neck, or collar. Gently tap without rubbing harshly to allow the
+            delicate fragrance molecules to bloom naturally throughout the day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 9: FREQUENTLY ASKED QUESTIONS
+       ========================================== -->
+  <section class="faq-section">
+    <div class="hero-container">
+      <div class="section-center-header">
+        <span class="section-label-gold">HELP &amp; INFORMATION</span>
+        <h2 class="section-main-title">Frequently Asked Questions</h2>
+        <p class="text-muted small" style="font-size: 0.95rem; margin-top: 6px;">Find answers to common questions about
+          our products and delivery.</p>
+        <div class="ornament-divider">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
+          </svg>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="faq-grid">
+        <!-- FAQ 1 -->
+        <div class="faq-item active">
+          <button type="button" class="faq-question-btn" aria-expanded="true">
+            <span>What are the shipping charges?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>We provide flat-rate standard express shipping of ₹70 on all orders across India. Shipping details and
+              transparent order summaries are visible right before checkout.</p>
           </div>
         </div>
-        <div class="col-lg-2 col-6">
-          <h5>Shop</h5>
-          <a href="shop">All Perfumes</a>
-          <a href="shop">Bestsellers</a>
-          <a href="shop">New Arrivals</a>
-          <a href="shop">Gift Sets</a>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" aria-expanded="false">
+            <span>How long does delivery take?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Orders are dispatched within 24 to 48 business hours after confirmation. Delivery usually takes 3 to 7
+              working days depending on your postal pin code and regional logistics across India.</p>
+          </div>
         </div>
-        <div class="col-lg-2 col-6">
-          <h5>About</h5>
-          <a href="#">Our Story</a>
-          <a href="#">Ingredients</a>
-          <a href="#">Sustainability</a>
-          <a href="#reviews">Reviews</a>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" aria-expanded="false">
+            <span>What payment methods do you accept?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Orders are confirmed directly through our dedicated WhatsApp order desk, where you can securely complete
+              payment via UPI (Google Pay, PhonePe, Paytm) or bank transfer.</p>
+          </div>
         </div>
-        <div class="col-lg-4">
-          <h5>Stay in the loop</h5>
-          <p class="text-white-50 mb-3">Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
-          <div class="d-flex">
-            <input type="email" class="form-control me-2 bg-transparent text-white border-secondary" placeholder="Enter your email">
-            <button class="btn btn-primary px-4">Subscribe</button>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" aria-expanded="false">
+            <span>Do you offer Cash on Delivery?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Currently, orders are processed via prepaid UPI verification to ensure quick dispatch and avoid returned
+              consignments. Please connect with us on WhatsApp if you require assistance with your payment.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" aria-expanded="false">
+            <span>Can I return or exchange a product?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Due to personal hygiene and the nature of concentrated perfume oils, opened items cannot be returned. In
+              case you receive a damaged bottle or wrong parcel, inform us within 48 hours for a replacement.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" aria-expanded="false">
+            <span>How long do the attars last?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Since our attars are 100% concentrated perfume oils with zero alcohol, they typically last between 6 to
+              12 hours on skin and even longer when applied to fabric garments.</p>
           </div>
         </div>
       </div>
-      <div class="border-top border-secondary pt-4 mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
-        <span class="text-white-50 mb-3 mb-md-0">© 2026 Aurelia Fragrances. All rights reserved.</span>
-        <div class="d-flex gap-4">
-          <a href="#" class="small text-white-50">Privacy Policy</a>
-          <a href="#" class="small text-white-50">Terms of Service</a>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 10: FINAL CALL TO ACTION
+       ========================================== -->
+  <section class="final-cta-section">
+    <div class="final-cta-container">
+      <h2 class="final-cta-title">Ready to Find Your Signature Scent?</h2>
+      <p class="final-cta-desc">
+        Explore our complete collection of attars and discover a fragrance that feels like you.
+      </p>
+      <a href="shop.html" class="btn-final-cta">
+        <span>Explore All Fragrances</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 11: FOOTER
+       ========================================== -->
+  <footer id="footer-contact" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand & Wordmark -->
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <svg class="brand-logo-icon" viewBox="0 0 40 40" fill="none" style="width: 28px; height: 28px;"
+              aria-hidden="true">
+              <path d="M20 2L24.5 13.5L36 18L24.5 22.5L20 34L15.5 22.5L4 18L15.5 13.5L20 2Z" stroke="#D4AF37"
+                stroke-width="2" />
+              <path d="M20 8C20 8 26 15 26 21C26 24.3137 23.3137 27 20 27C16.6863 27 14 24.3137 14 21C14 15 20 8 20 8Z"
+                fill="#D4AF37" fill-opacity="0.3" stroke="#D4AF37" stroke-width="1.5" />
+            </svg>
+            <span class="brand-title" style="font-size: 1.15rem;">SCENT AURA X</span>
+          </div>
+          <div class="brand-tagline mb-3" style="font-size: 0.65rem;">PURE FRAGRANCE, LASTING IMPRESSION</div>
+          <p style="font-size: 0.84rem; color: #9A958A; line-height: 1.6; max-width: 280px;">
+            Handcrafted artisanal attar oils made with the finest natural extracts, pure distillation, and zero alcohol.
+          </p>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="combos.html">Combos</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Customer Care -->
+        <div>
+          <h4 class="footer-col-title">Customer Care</h4>
+          <ul class="footer-links-list">
+            <li><a href="shipping-policy.html">Shipping Policy</a></li>
+            <li><a href="refund-policy.html">Returns &amp; Refund Policy</a></li>
+            <li><a href="contact.html#faq">FAQs</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Get in Touch & WhatsApp -->
+        <div>
+          <h4 class="footer-col-title">Get in Touch</h4>
+          <a href="mailto:scentaurax@gmail.com" class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>scentaurax@gmail.com</span>
+          </a>
+          <a href="https://wa.me/918329737521
+           " target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+              <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.974.551 1.834.814 2.8.814 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.586-5.766-5.772-5.766zm6.819 5.767c-.001 3.766-3.054 6.819-6.819 6.819-1.157 0-2.29-.296-3.29-.861l-3.663.96 1.002-3.666c-.633-1.042-.969-2.247-.968-3.252.001-3.766 3.054-6.819 6.819-6.819 3.765 0 6.819 3.053 6.819 6.819z" />
+            </svg>
+            <span>WhatsApp: +91 83297 37521</span>
+          </a>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>All Over India Delivery</span>
+          </div>
+        </div>
+
+        <!-- Col 5: Follow Us -->
+        <div>
+          <h4 class="footer-col-title">Follow Us</h4>
+          <div class="footer-social-icons">
+            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; <span id="current-year">2026</span> Scent Aura X. All Rights Reserved.</span>
+        <div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
         </div>
       </div>
     </div>
@@ -487,7 +911,130 @@
 
   <div id="toast-container" class="toast-container"></div>
 
+  <!-- Shared Scripts -->
   <script src="assets/js/products.js"></script>
   <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Set dynamic current year
+      const yearEl = document.getElementById("current-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Sync mobile drawer cart counter
+      const syncMobileCart = () => {
+        const count = getCart().reduce((total, item) => total + (item.quantity || 1), 0);
+        const mobileCounter = document.querySelector(".mobile-drawer-cart-count");
+        if (mobileCounter) mobileCounter.textContent = count;
+      };
+      syncMobileCart();
+
+      const loadedProducts = await loadProducts();
+
+      // Dynamically generate Shop by Fragrance Type category cards from spreadsheet products
+      const categoriesGrid = document.querySelector(".categories-grid");
+      if (categoriesGrid && loadedProducts && loadedProducts.length > 0) {
+        // Collect unique categories and assign an image and sample description
+        const categoryMap = new Map();
+        loadedProducts.forEach(p => {
+          if (!p.category) return;
+          const rawCats = String(p.category).split(/[,/|]+/).map(c => c.trim()).filter(Boolean);
+          rawCats.forEach(catName => {
+            const key = catName.toLowerCase();
+            if (!categoryMap.has(key)) {
+              categoryMap.set(key, {
+                name: catName,
+                slug: encodeURIComponent(key),
+                imageUrl: p.imageUrl || "assets/images/cat-musk.jpg",
+                count: 1
+              });
+            } else {
+              categoryMap.get(key).count++;
+            }
+          });
+        });
+
+        if (categoryMap.size > 0) {
+          categoriesGrid.innerHTML = "";
+          categoryMap.forEach(cat => {
+            const catCard = `
+              <a href="shop.html?cat=${cat.slug}" class="category-card">
+                <div class="category-img-box">
+                  <img src="${cat.imageUrl}" alt="${cat.name} Attar Collection" onerror="this.onerror=null;this.src='assets/images/cat-musk.jpg';">
+                </div>
+                <div class="category-info-bar">
+                  <div>
+                    <h3>${cat.name}</h3>
+                    <p>${cat.count} Fragrance${cat.count === 1 ? '' : 's'}</p>
+                  </div>
+                  <div class="category-circle-arrow" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              </a>
+            `;
+            categoriesGrid.innerHTML += catCard;
+          });
+        }
+      }
+
+      // Render Customer Favourites / Best Sellers from loaded products
+      const container = document.getElementById("index-products-container");
+
+      if (!loadedProducts || loadedProducts.length === 0) {
+        if (container) {
+          container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
+        }
+        return;
+      }
+
+      if (container) {
+        container.innerHTML = "";
+
+        // Pick bestsellers or all available products (up to 4 products)
+        const bestsellers = loadedProducts.filter(p => p.isBestseller);
+        const productsToDisplay = bestsellers.length > 0 ? bestsellers.slice(0, 4) : loadedProducts.slice(0, 4);
+
+        productsToDisplay.forEach((product, idx) => {
+          const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 399, name: "3ml", id: "3ml" };
+          const isBestsellerBadge = idx === 0 || product.isBestseller;
+          const shortDesc = product.description ? (product.description.length > 72 ? product.description.substring(0, 70) + "..." : product.description) : (product.subCategory || product.category || "Pure concentrated perfume oil");
+
+          const card = `
+                <div class="attar-product-card">
+                  ${isBestsellerBadge ? '<span class="card-badge-bestseller">Customer Favourite</span>' : ''}
+                  <a href="product.html?id=${product.id}" class="product-img-wrap" aria-label="${product.name}">
+                    <img src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.src='assets/images/prod-oud-royal.jpg';">
+                  </a>
+                  <div class="product-card-details">
+                    <div class="product-item-meta-row">
+                      <span class="product-bottle-size-badge">${defaultVariation.name} Bottle</span>
+                    </div>
+                    <h3 class="product-item-title">
+                      <a href="product.html?id=${product.id}">${product.name}</a>
+                    </h3>
+                    <div class="product-item-price">₹${defaultVariation.price}</div>
+                    <div class="product-item-subtext">${shortDesc}</div>
+                    
+                    <div class="mt-auto pt-2">
+                      <a href="product.html?id=${product.id}" class="btn-card-select-size" aria-label="Select Size for ${product.name}">
+                        <span>Select Size</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="5" y1="12" x2="19" y2="12"></line>
+                          <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              `;
+          container.innerHTML += card;
+        });
+      }
+    });
+  </script>
 </body>
+
 </html>
