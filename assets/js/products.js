@@ -106,7 +106,7 @@ function getProductById(id) {
 function getProductVariation(productId, variationId) {
     const product = getProductById(productId);
     if (!product || !product.variations || product.variations.length === 0) {
-        return { id: variationId || "3ml", name: variationId || "3ml", price: 399 };
+        return null;
     }
     
     if (!variationId) return product.variations[0];

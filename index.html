@@ -887,7 +887,8 @@
         <div>
           <h4 class="footer-col-title">Follow Us</h4>
           <div class="footer-social-icons">
-            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Instagram">
+            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-icon" aria-label="Instagram">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -998,7 +999,7 @@
         const productsToDisplay = bestsellers.length > 0 ? bestsellers.slice(0, 4) : loadedProducts.slice(0, 4);
 
         productsToDisplay.forEach((product, idx) => {
-          const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 399, name: "3ml", id: "3ml" };
+          const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 99, name: "3ml", id: "3ml" };
           const isBestsellerBadge = idx === 0 || product.isBestseller;
           const shortDesc = product.description ? (product.description.length > 72 ? product.description.substring(0, 70) + "..." : product.description) : (product.subCategory || product.category || "Pure concentrated perfume oil");
 

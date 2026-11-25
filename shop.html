@@ -151,10 +151,12 @@
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-2 border-bottom">
         <div>
           <span class="fw-bold text-dark small text-uppercase" id="shop-category-heading">Showing All Attars</span>
-          <span class="badge bg-light text-dark ms-2" id="shop-filter-badge" style="display: none; border: 1px solid var(--border-subtle);"></span>
+          <span class="badge bg-light text-dark ms-2" id="shop-filter-badge"
+            style="display: none; border: 1px solid var(--border-subtle);"></span>
         </div>
         <div class="d-flex align-items-center gap-2">
-          <a href="shop.html" id="shop-reset-filter-btn" class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="display: none; font-size: 0.78rem;">Clear Filter</a>
+          <a href="shop.html" id="shop-reset-filter-btn" class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+            style="display: none; font-size: 0.78rem;">Clear Filter</a>
           <span class="text-muted small">Pan-India Express Shipping</span>
         </div>
       </div>
@@ -241,7 +243,8 @@
         <div>
           <h4 class="footer-col-title">Follow Us</h4>
           <div class="footer-social-icons">
-            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Instagram">
+            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-icon" aria-label="Instagram">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -344,7 +347,7 @@
       container.innerHTML = "";
 
       displayProducts.forEach((product, idx) => {
-        const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 399, name: "3ml", id: "3ml" };
+        const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 99, name: "3ml", id: "3ml" };
         const isBestsellerBadge = idx === 0 || product.isBestseller;
         const subText = product.subCategory || product.category || "Pure & Long Lasting Attar";
 

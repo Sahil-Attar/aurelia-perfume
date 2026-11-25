@@ -31,7 +31,7 @@ function getItemUnitPrice(item) {
     if (product && product.variations && product.variations.length > 0 && typeof product.variations[0].price === 'number') {
         return product.variations[0].price;
     }
-    return 399;
+    return 99;
 }
 
 function calculateCheckoutTotals() {

@@ -5,17 +5,17 @@ function renderCart() {
     const cartContainer = document.getElementById("cart-items-container");
     const emptyState = document.getElementById("empty-cart-state");
     const cartContent = document.getElementById("cart-content");
-    
+
     if (!cartContainer) return;
-    
+
     const cart = getCart();
-    
+
     if (!cart || cart.length === 0) {
         if (emptyState) emptyState.style.display = "block";
         if (cartContent) cartContent.style.display = "none";
         return;
     }
-    
+
     let html = "";
     let subtotal = 0;
     let validItemCount = 0;
@@ -26,14 +26,17 @@ function renderCart() {
 
         const prodName = (product && product.name) ? product.name : (item.name || "Attar Fragrance");
         const varName = (variation && variation.name) ? variation.name : (item.variationName || item.variationId || "3ml");
-        const unitPrice = (variation && typeof variation.price === 'number') ? variation.price : (item.price || 399);
+        const parsedItemPrice = parseFloat(item.price);
+        const unitPrice = (variation && typeof variation.price === 'number' && !isNaN(variation.price))
+            ? variation.price
+            : (!isNaN(parsedItemPrice) ? parsedItemPrice : 99);
         const prodImg = (product && product.imageUrl) ? product.imageUrl : (item.imageUrl || "assets/images/prod-oud-royal.jpg");
         const qty = parseInt(item.quantity) || 1;
         const lineTotal = unitPrice * qty;
-        
+
         subtotal += lineTotal;
         validItemCount++;
-        
+
         const cartId = item.cartItemId || `${item.id}_${item.variationId || index}`;
 
         html += `
@@ -66,16 +69,16 @@ function renderCart() {
             </div>
         `;
     });
-    
+
     if (validItemCount === 0) {
         if (emptyState) emptyState.style.display = "block";
         if (cartContent) cartContent.style.display = "none";
         return;
     }
-    
+
     if (emptyState) emptyState.style.display = "none";
     if (cartContent) cartContent.style.display = "flex"; // For grid/row layout
-    
+
     cartContainer.innerHTML = html;
     updateTotals(subtotal);
 }
@@ -84,14 +87,14 @@ function renderCart() {
 function updateQuantity(cartItemId, change) {
     let cart = getCart();
     const itemIndex = cart.findIndex(item => (item.cartItemId || item.id) === cartItemId);
-    
+
     if (itemIndex > -1) {
         cart[itemIndex].quantity += change;
-        
+
         if (cart[itemIndex].quantity <= 0) {
             cart.splice(itemIndex, 1);
         }
-        
+
         localStorage.setItem(CART_KEY, JSON.stringify(cart));
         updateCartCount();
         renderCart();
@@ -119,13 +122,13 @@ function applyCoupon() {
     const inputEl = document.getElementById("coupon-input");
     const messageEl = document.getElementById("coupon-message");
     if (!inputEl) return;
-    
+
     const input = inputEl.value.trim().toUpperCase();
     if (!input) {
         if (messageEl) messageEl.innerHTML = `<span class="text-danger small">Please enter a coupon code.</span>`;
         return;
     }
-    
+
     if (VALID_COUPONS && VALID_COUPONS[input]) {
         localStorage.setItem(COUPON_KEY, input);
         if (messageEl) messageEl.innerHTML = `<span class="text-success small">Coupon applied successfully!</span>`;
@@ -150,16 +153,16 @@ function updateTotals(subtotal) {
     const appliedCoupon = localStorage.getItem(COUPON_KEY);
     let discount = 0;
     let finalTotal = 0;
-    
+
     const subtotalEl = document.getElementById("summary-subtotal");
     const shippingEl = document.getElementById("summary-shipping");
     const discountEl = document.getElementById("summary-discount");
     const totalEl = document.getElementById("summary-total");
-    
+
     const shippingFee = subtotal > 0 ? SHIPPING_FEE : 0;
     if (subtotalEl) subtotalEl.textContent = formatCurrency(subtotal);
     if (shippingEl) shippingEl.textContent = formatCurrency(shippingFee);
-    
+
     if (appliedCoupon && typeof VALID_COUPONS !== 'undefined' && VALID_COUPONS[appliedCoupon]) {
         const couponInfo = VALID_COUPONS[appliedCoupon];
         if (couponInfo.type === "percent") {
@@ -168,10 +171,10 @@ function updateTotals(subtotal) {
             discount = couponInfo.value;
         }
     }
-    
+
     finalTotal = subtotal + shippingFee - discount;
     if (finalTotal < 0) finalTotal = 0;
-    
+
     if (discountEl) {
         if (discount > 0) {
             discountEl.innerHTML = `
@@ -185,7 +188,7 @@ function updateTotals(subtotal) {
             if (discountRow) discountRow.style.display = "none";
         }
     }
-    
+
     if (totalEl) totalEl.textContent = formatCurrency(finalTotal);
 }
 

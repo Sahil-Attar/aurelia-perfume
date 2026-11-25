@@ -70,7 +70,7 @@ function addToCartWithQty(productId, variationId, qty) {
 
     const safeVarId = variation ? variation.id : (variationId || "3ml");
     const safeVarName = variation ? variation.name : safeVarId;
-    const safePrice = variation ? variation.price : (product && product.variations ? product.variations[0].price : 399);
+    const safePrice = variation ? variation.price : (product && product.variations ? product.variations[0].price : 99);
     const safeName = product ? product.name : "Attar Fragrance";
     const safeImg = (product && product.imageUrl) ? product.imageUrl : "assets/images/prod-oud-royal.jpg";
     const cartItemId = `${productId}_${safeVarId}`;
