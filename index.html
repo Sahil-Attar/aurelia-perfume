@@ -956,7 +956,10 @@
 
         if (categoryMap.size > 0) {
           categoriesGrid.innerHTML = "";
-          categoryMap.forEach(cat => {
+          const topCategories = Array.from(categoryMap.values())
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 4);
+          topCategories.forEach(cat => {
             const catCard = `
               <a href="shop.html?cat=${cat.slug}" class="category-card">
                 <div class="category-img-box">
