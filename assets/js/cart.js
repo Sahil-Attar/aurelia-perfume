@@ -27,12 +27,14 @@ function renderCart() {
         const prodName = (product && product.name) ? product.name : (item.name || "Attar Fragrance");
         const varName = (variation && variation.name) ? variation.name : (item.variationName || item.variationId || "3ml");
         const parsedItemPrice = parseFloat(item.price);
-        const unitPrice = (variation && typeof variation.price === 'number' && !isNaN(variation.price))
-            ? variation.price
-            : (!isNaN(parsedItemPrice) ? parsedItemPrice : 99);
         const prodImg = (product && product.imageUrl) ? product.imageUrl : (item.imageUrl || "assets/images/prod-oud-royal.jpg");
-        const qty = parseInt(item.quantity) || 1;
-        const lineTotal = unitPrice * qty;
+        const qty = Math.min(20, Math.max(1, parseInt(item.quantity) || 1));
+        const lineTotal = (variation && typeof getTieredLineTotal === 'function')
+            ? getTieredLineTotal(variation, qty)
+            : (((variation && typeof variation.price === 'number' && !isNaN(variation.price))
+                ? variation.price
+                : (!isNaN(parsedItemPrice) ? parsedItemPrice : 99)) * qty);
+        const unitPrice = Math.round(lineTotal / qty);
 
         subtotal += lineTotal;
         validItemCount++;
@@ -89,7 +91,8 @@ function updateQuantity(cartItemId, change) {
     const itemIndex = cart.findIndex(item => (item.cartItemId || item.id) === cartItemId);
 
     if (itemIndex > -1) {
-        cart[itemIndex].quantity += change;
+        const nextQty = (parseInt(cart[itemIndex].quantity) || 1) + change;
+        cart[itemIndex].quantity = Math.min(20, nextQty);
 
         if (cart[itemIndex].quantity <= 0) {
             cart.splice(itemIndex, 1);

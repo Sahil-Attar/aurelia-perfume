@@ -176,7 +176,50 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Populate variations pill buttons
         const pillsContainer = document.getElementById('product-variation-pills');
+        const comboPillsContainer = document.getElementById('product-combo-pills');
+        const qtyInput = document.getElementById('product-qty');
+        const btnMinus = document.getElementById('btn-qty-minus');
+        const btnPlus = document.getElementById('btn-qty-plus');
         let selectedVariation = (product.variations && product.variations.length > 0) ? product.variations[0] : { id: "3ml", name: "3ml", price: 99 };
+
+        const updateDisplayedPriceAndCombo = () => {
+            const qty = Math.min(20, Math.max(1, parseInt(qtyInput.value, 10) || 1));
+            qtyInput.value = qty;
+            const total = typeof getTieredLineTotal === 'function'
+                ? getTieredLineTotal(selectedVariation, qty)
+                : (selectedVariation.price || 99) * qty;
+            document.getElementById('product-price').textContent = `₹${total}`;
+
+            if (comboPillsContainer) {
+                comboPillsContainer.querySelectorAll('.pill-size-btn').forEach(b => {
+                    const comboQty = parseInt(b.dataset.qty, 10);
+                    b.classList.toggle('active', comboQty === qty);
+                });
+            }
+        };
+
+        const renderComboPills = () => {
+            if (!comboPillsContainer) return;
+            comboPillsContainer.innerHTML = '';
+            const combos = [
+                { qty: 1, label: 'Single (1)', price: getTieredLineTotal(selectedVariation, 1) },
+                { qty: 2, label: '2 Combo', price: getTieredLineTotal(selectedVariation, 2) },
+                { qty: 3, label: '3 Combo', price: getTieredLineTotal(selectedVariation, 3) }
+            ];
+            combos.forEach(c => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pill-size-btn';
+                btn.textContent = `${c.label} - ₹${c.price}`;
+                btn.dataset.qty = c.qty;
+                btn.addEventListener('click', () => {
+                    qtyInput.value = c.qty;
+                    updateDisplayedPriceAndCombo();
+                });
+                comboPillsContainer.appendChild(btn);
+            });
+            updateDisplayedPriceAndCombo();
+        };
 
         if (pillsContainer && product.variations && product.variations.length > 0) {
             pillsContainer.innerHTML = '';
@@ -191,7 +234,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 // Set initial
                 if (index === 0) {
                     selectedVariation = variation;
-                    document.getElementById('product-price').textContent = `₹${variation.price}`;
                 }
 
                 // Click handler
@@ -199,30 +241,31 @@ document.addEventListener("DOMContentLoaded", async () => {
                     pillsContainer.querySelectorAll('.pill-size-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     selectedVariation = variation;
-                    document.getElementById('product-price').textContent = `₹${variation.price}`;
+                    renderComboPills();
                 });
 
                 pillsContainer.appendChild(btn);
             });
+            renderComboPills();
         } else {
             document.getElementById('product-price').textContent = `₹99`;
         }
 
-        // Handle Quantity Controls
-        const qtyInput = document.getElementById('product-qty');
-        const btnMinus = document.getElementById('btn-qty-minus');
-        const btnPlus = document.getElementById('btn-qty-plus');
-
+        // Handle Quantity Controls (1 to 20 max)
         btnMinus.addEventListener('click', () => {
             let val = parseInt(qtyInput.value) || 1;
             if (val > 1) {
                 qtyInput.value = val - 1;
+                updateDisplayedPriceAndCombo();
             }
         });
 
         btnPlus.addEventListener('click', () => {
             let val = parseInt(qtyInput.value) || 1;
-            qtyInput.value = val + 1;
+            if (val < 20) {
+                qtyInput.value = val + 1;
+                updateDisplayedPriceAndCombo();
+            }
         });
 
         // Add to Cart Logic

@@ -119,3 +119,18 @@ function getProductVariation(productId, variationId) {
     
     return found || product.variations[0];
 }
+
+// Calculate tiered line total for a variation and quantity (max 20)
+// qty 1 -> single price, qty 2 -> price2Combo, qty 3 -> price3Combo, qty 4..20 -> (price3Combo / 3) * qty
+function getTieredLineTotal(variation, qty) {
+    const safeQty = Math.min(20, Math.max(1, parseInt(qty, 10) || 1));
+    const singlePrice = (variation && typeof variation.price === 'number' && !isNaN(variation.price)) ? variation.price : 399;
+    const p2 = (variation && typeof variation.price2Combo === 'number' && !isNaN(variation.price2Combo)) ? variation.price2Combo : null;
+    const p3 = (variation && typeof variation.price3Combo === 'number' && !isNaN(variation.price3Combo)) ? variation.price3Combo : null;
+
+    if (safeQty === 1) return singlePrice;
+    if (safeQty === 2) return p2 !== null ? p2 : singlePrice * 2;
+    if (safeQty === 3) return p3 !== null ? p3 : singlePrice * 3;
+    if (p3 !== null) return Math.round((p3 / 3) * safeQty);
+    return singlePrice * safeQty;
+}
