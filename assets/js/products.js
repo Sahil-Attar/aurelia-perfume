@@ -1,5 +1,5 @@
 // Set your deployed Web App URL here after you deploy your Google Apps Script
-const API_URL = "https://script.google.com/macros/s/AKfycbwsT7yWwrh20W25pU3DZ5-wGbiyr200hFlYdAQ4xbVyXNjRntPCixvi6u5YkrU5N4Q/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbyXJafnHNXsO5Cdm8jdO_YY6CR3zPRcYnTWS-x5ppu9Lq-qMr6y7ki4mrziQLCY1ekw/exec";
 
 // Products loaded dynamically from Google Spreadsheet
 let products = [];
