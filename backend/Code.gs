@@ -50,13 +50,6 @@ function doGet(e) {
         
         sizes.forEach(function(size) {
           if (rowData[size.key] && !isNaN(rowData[size.key])) {
-<<<<<<< HEAD
-            variations.push({
-              id: size.name,
-              name: size.name,
-              price: parseFloat(rowData[size.key])
-            });
-=======
             var vObj = {
               id: size.name,
               name: size.name,
@@ -71,7 +64,6 @@ function doGet(e) {
               vObj.price3Combo = parseFloat(rowData[key3]);
             }
             variations.push(vObj);
->>>>>>> source/main
           }
         });
 
