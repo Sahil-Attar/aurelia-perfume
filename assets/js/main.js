@@ -2,11 +2,7 @@
 
 const CART_KEY = "aurelia_cart";
 const COUPON_KEY = "aurelia_coupon";
-<<<<<<< HEAD
-const SHIPPING_FEE = 60;
-=======
 const SHIPPING_FEE = 70;
->>>>>>> source/main
 
 // Scent Aura X WhatsApp business phone number
 const WHATSAPP_PHONE = "918329737521";
@@ -74,11 +70,7 @@ function addToCartWithQty(productId, variationId, qty) {
 
     const safeVarId = variation ? variation.id : (variationId || "3ml");
     const safeVarName = variation ? variation.name : safeVarId;
-<<<<<<< HEAD
-    const safePrice = variation ? variation.price : (product && product.variations ? product.variations[0].price : 399);
-=======
     const safePrice = variation ? variation.price : (product && product.variations ? product.variations[0].price : 99);
->>>>>>> source/main
     const safeName = product ? product.name : "Attar Fragrance";
     const safeImg = (product && product.imageUrl) ? product.imageUrl : "assets/images/prod-oud-royal.jpg";
     const cartItemId = `${productId}_${safeVarId}`;

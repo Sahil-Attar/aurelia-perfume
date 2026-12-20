@@ -2,20 +2,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Parse URL parameters
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('id');
-<<<<<<< HEAD
-    
-    // Ensure products list is initialized
-    await loadProducts();
-    
-    const product = getProductById(productId) || (products && products[0]);
-    
-    if (product) {
-        document.getElementById('product-container').style.display = 'block';
-        
-        // Update document title
-        document.title = `${product.name} | Scent Aura X`;
-        
-=======
 
     // Ensure products list is initialized
     await loadProducts();
@@ -28,25 +14,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Update document title
         document.title = `${product.name} | Scent Aura X`;
 
->>>>>>> source/main
         // Populate static details
         document.getElementById('product-name').textContent = product.name;
         document.getElementById('product-category').textContent = (product.category || "ATTAR COLLECTION").toUpperCase();
         document.getElementById('product-description').textContent = product.description;
-<<<<<<< HEAD
-        
-=======
 
->>>>>>> source/main
         const subtextEl = document.getElementById('product-subtext');
         if (subtextEl) {
             subtextEl.textContent = product.subCategory || "Rich, Long Lasting & Alcohol-Free";
         }
-<<<<<<< HEAD
-        
-=======
 
->>>>>>> source/main
         // Setup Gallery Images & Amazon-style Horizontal Bottom Thumbnails
         const imgEl = document.getElementById('product-img');
         const thumbsWrapper = document.getElementById('gallery-thumbs-wrapper');
@@ -56,13 +33,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         const btnFullView = document.getElementById('btn-fullview-link');
         const btnShare = document.getElementById('gallery-share-btn');
 
-<<<<<<< HEAD
-        const galleryImages = (product.images && product.images.length > 0) 
-            ? product.images 
-=======
         const galleryImages = (product.images && product.images.length > 0)
             ? product.images
->>>>>>> source/main
             : (product.imageUrl ? [product.imageUrl] : ['assets/images/prod-oud-royal.jpg']);
 
         let currentImageIndex = 0;
@@ -91,11 +63,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (imgEl) {
             imgEl.referrerPolicy = "no-referrer";
-<<<<<<< HEAD
-            imgEl.onerror = function() {
-=======
             imgEl.onerror = function () {
->>>>>>> source/main
                 this.onerror = null;
                 this.src = 'assets/images/prod-oud-royal.jpg';
             };
@@ -149,11 +117,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                             text: `Check out ${product.name} at Scent Aura X`,
                             url: window.location.href
                         });
-<<<<<<< HEAD
-                    } catch (e) {}
-=======
                     } catch (e) { }
->>>>>>> source/main
                 } else if (navigator.clipboard) {
                     navigator.clipboard.writeText(window.location.href);
                     alert("Product link copied to clipboard!");
@@ -177,11 +141,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     thumbImg.src = imgUrl;
                     thumbImg.alt = `${product.name} thumb ${idx + 1}`;
                     thumbImg.referrerPolicy = "no-referrer";
-<<<<<<< HEAD
-                    thumbImg.onerror = function() {
-=======
                     thumbImg.onerror = function () {
->>>>>>> source/main
                         this.onerror = null;
                         this.src = 'assets/images/prod-oud-royal.jpg';
                     };
@@ -213,16 +173,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 thumbsWrapper.style.display = 'none';
             }
         }
-<<<<<<< HEAD
-        
-        // Populate variations pill buttons
-        const pillsContainer = document.getElementById('product-variation-pills');
-        let selectedVariation = (product.variations && product.variations.length > 0) ? product.variations[0] : { id: "3ml", name: "3ml", price: 399 };
-        
-        if (pillsContainer && product.variations && product.variations.length > 0) {
-            pillsContainer.innerHTML = '';
-            
-=======
 
         // Populate variations pill buttons
         const pillsContainer = document.getElementById('product-variation-pills');
@@ -274,50 +224,23 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (pillsContainer && product.variations && product.variations.length > 0) {
             pillsContainer.innerHTML = '';
 
->>>>>>> source/main
             product.variations.forEach((variation, index) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `pill-size-btn ${index === 0 ? 'active' : ''}`;
                 btn.textContent = `${variation.name} - ₹${variation.price}`;
                 btn.dataset.id = variation.id;
-<<<<<<< HEAD
-                
-                // Set initial
-                if (index === 0) {
-                    selectedVariation = variation;
-                    document.getElementById('product-price').textContent = `₹${variation.price}`;
-                }
-                
-=======
 
                 // Set initial
                 if (index === 0) {
                     selectedVariation = variation;
                 }
 
->>>>>>> source/main
                 // Click handler
                 btn.addEventListener('click', () => {
                     pillsContainer.querySelectorAll('.pill-size-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     selectedVariation = variation;
-<<<<<<< HEAD
-                    document.getElementById('product-price').textContent = `₹${variation.price}`;
-                });
-                
-                pillsContainer.appendChild(btn);
-            });
-        } else {
-            document.getElementById('product-price').textContent = `₹399`;
-        }
-        
-        // Handle Quantity Controls
-        const qtyInput = document.getElementById('product-qty');
-        const btnMinus = document.getElementById('btn-qty-minus');
-        const btnPlus = document.getElementById('btn-qty-plus');
-        
-=======
                     renderComboPills();
                 });
 
@@ -329,21 +252,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         // Handle Quantity Controls (1 to 20 max)
->>>>>>> source/main
         btnMinus.addEventListener('click', () => {
             let val = parseInt(qtyInput.value) || 1;
             if (val > 1) {
                 qtyInput.value = val - 1;
-<<<<<<< HEAD
-            }
-        });
-        
-        btnPlus.addEventListener('click', () => {
-            let val = parseInt(qtyInput.value) || 1;
-            qtyInput.value = val + 1;
-        });
-        
-=======
                 updateDisplayedPriceAndCombo();
             }
         });
@@ -356,7 +268,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
 
->>>>>>> source/main
         // Add to Cart Logic
         const btnAddCart = document.getElementById('btn-add-cart');
         if (btnAddCart) {
@@ -365,11 +276,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 addToCartWithQty(product.id, selectedVariation.id, qty);
             });
         }
-<<<<<<< HEAD
-        
-=======
 
->>>>>>> source/main
     } else {
         document.getElementById('product-not-found').style.display = 'block';
     }

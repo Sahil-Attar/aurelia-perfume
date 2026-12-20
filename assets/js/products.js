@@ -1,9 +1,5 @@
 // Set your deployed Web App URL here after you deploy your Google Apps Script
-<<<<<<< HEAD
-const API_URL = "https://script.google.com/macros/s/AKfycbwsT7yWwrh20W25pU3DZ5-wGbiyr200hFlYdAQ4xbVyXNjRntPCixvi6u5YkrU5N4Q/exec";
-=======
 const API_URL = "https://script.google.com/macros/s/AKfycbyXJafnHNXsO5Cdm8jdO_YY6CR3zPRcYnTWS-x5ppu9Lq-qMr6y7ki4mrziQLCY1ekw/exec";
->>>>>>> source/main
 
 // Products loaded dynamically from Google Spreadsheet
 let products = [];
@@ -110,11 +106,7 @@ function getProductById(id) {
 function getProductVariation(productId, variationId) {
     const product = getProductById(productId);
     if (!product || !product.variations || product.variations.length === 0) {
-<<<<<<< HEAD
-        return { id: variationId || "3ml", name: variationId || "3ml", price: 399 };
-=======
         return null;
->>>>>>> source/main
     }
     
     if (!variationId) return product.variations[0];
@@ -127,8 +119,6 @@ function getProductVariation(productId, variationId) {
     
     return found || product.variations[0];
 }
-<<<<<<< HEAD
-=======
 
 // Calculate tiered line total for a variation and quantity (max 20)
 // qty 1 -> single price, qty 2 -> price2Combo, qty 3 -> price3Combo, qty 4..20 -> (price3Combo / 3) * qty
@@ -144,4 +134,3 @@ function getTieredLineTotal(variation, qty) {
     if (p3 !== null) return Math.round((p3 / 3) * safeQty);
     return singlePrice * safeQty;
 }
->>>>>>> source/main
