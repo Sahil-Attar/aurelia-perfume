@@ -40,7 +40,10 @@
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="shop.html">Shop</a></li>
+<<<<<<< HEAD
         <li><a href="combos.html">Combos</a></li>
+=======
+>>>>>>> source/main
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -92,7 +95,10 @@
       <ul class="mobile-nav-list">
         <li><a href="index.html" class="active"><span>Home</span> &rarr;</a></li>
         <li><a href="shop.html"><span>Shop</span> &rarr;</a></li>
+<<<<<<< HEAD
         <li><a href="combos.html"><span>Combos</span> &rarr;</a></li>
+=======
+>>>>>>> source/main
         <li><a href="about.html"><span>About</span> &rarr;</a></li>
         <li><a href="contact.html"><span>Contact</span> &rarr;</a></li>
       </ul>
@@ -361,7 +367,11 @@
         </a>
 
         <!-- Card 2: Combo Packs -->
+<<<<<<< HEAD
         <a href="combos.html" class="promo-card">
+=======
+        <a href="shop.html" class="promo-card">
+>>>>>>> source/main
           <div class="promo-card-img-wrap">
             <img src="assets/images/prod-oud-royal.jpg" alt="Combo Packs Scent Aura X">
             <span class="promo-card-badge">Curated Sets</span>
@@ -837,7 +847,10 @@
           <ul class="footer-links-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="shop.html">Shop</a></li>
+<<<<<<< HEAD
             <li><a href="combos.html">Combos</a></li>
+=======
+>>>>>>> source/main
             <li><a href="about.html">About Us</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -887,7 +900,12 @@
         <div>
           <h4 class="footer-col-title">Follow Us</h4>
           <div class="footer-social-icons">
+<<<<<<< HEAD
             <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Instagram">
+=======
+            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-icon" aria-label="Instagram">
+>>>>>>> source/main
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -955,7 +973,14 @@
 
         if (categoryMap.size > 0) {
           categoriesGrid.innerHTML = "";
+<<<<<<< HEAD
           categoryMap.forEach(cat => {
+=======
+          const topCategories = Array.from(categoryMap.values())
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 4);
+          topCategories.forEach(cat => {
+>>>>>>> source/main
             const catCard = `
               <a href="shop.html?cat=${cat.slug}" class="category-card">
                 <div class="category-img-box">
@@ -998,7 +1023,11 @@
         const productsToDisplay = bestsellers.length > 0 ? bestsellers.slice(0, 4) : loadedProducts.slice(0, 4);
 
         productsToDisplay.forEach((product, idx) => {
+<<<<<<< HEAD
           const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 399, name: "3ml", id: "3ml" };
+=======
+          const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 99, name: "3ml", id: "3ml" };
+>>>>>>> source/main
           const isBestsellerBadge = idx === 0 || product.isBestseller;
           const shortDesc = product.description ? (product.description.length > 72 ? product.description.substring(0, 70) + "..." : product.description) : (product.subCategory || product.category || "Pure concentrated perfume oil");
 
@@ -1037,4 +1066,8 @@
   </script>
 </body>
 
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> source/main

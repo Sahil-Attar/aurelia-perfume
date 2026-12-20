@@ -31,7 +31,11 @@ function getItemUnitPrice(item) {
     if (product && product.variations && product.variations.length > 0 && typeof product.variations[0].price === 'number') {
         return product.variations[0].price;
     }
+<<<<<<< HEAD
     return 399;
+=======
+    return 99;
+>>>>>>> source/main
 }
 
 function calculateCheckoutTotals() {
@@ -39,9 +43,20 @@ function calculateCheckoutTotals() {
     let subtotal = 0;
 
     cart.forEach(item => {
+<<<<<<< HEAD
         const unitPrice = getItemUnitPrice(item);
         const qty = Math.max(1, parseInt(item.quantity, 10) || 1);
         subtotal += unitPrice * qty;
+=======
+        const qty = Math.min(20, Math.max(1, parseInt(item.quantity, 10) || 1));
+        const variation = typeof getProductVariation === "function" ? getProductVariation(item.id, item.variationId || "3ml") : null;
+        if (variation && typeof getTieredLineTotal === "function") {
+            subtotal += getTieredLineTotal(variation, qty);
+        } else {
+            const unitPrice = getItemUnitPrice(item);
+            subtotal += unitPrice * qty;
+        }
+>>>>>>> source/main
     });
 
     const appliedCode = getAppliedCoupon();
