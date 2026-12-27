@@ -1611,6 +1611,76 @@ h4,
   color: var(--primary-dark);
 }
 
+/* Product Detail Trust Badges */
+.product-trust-badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.trust-badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background: #FAF6EE;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trust-badge-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-primary);
+  box-shadow: 0 6px 16px rgba(7, 30, 24, 0.08);
+}
+
+.trust-badge-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-dark);
+  color: var(--gold-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-badge-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trust-badge-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1.25;
+}
+
+.trust-badge-desc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 576px) {
+  .product-trust-badges {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .trust-badge-item {
+    flex-direction: row;
+    text-align: left;
+    padding: 12px 14px;
+  }
+}
+
 /* Cart Specific Quantity Controls */
 .cart-qty-control {
   display: inline-flex;
