@@ -63,7 +63,7 @@ function addToCart(productId) {
 }
 
 // Add to Cart with specific quantity
-function addToCartWithQty(productId, variationId, qty) {
+function addToCartWithQty(productId, variationId, qty, showModal = true) {
     let cart = getCart();
     const product = getProductById(productId);
     const variation = getProductVariation(productId, variationId);
@@ -104,7 +104,9 @@ function addToCartWithQty(productId, variationId, qty) {
 
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     updateCartCount();
-    showAddedToCartModal(cart);
+    if (showModal) {
+        showAddedToCartModal(cart);
+    }
 }
 
 // Show Added to Cart Popup Modal
