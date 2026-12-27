@@ -198,82 +198,47 @@
         </a>
       </div>
 
-      <div class="categories-grid">
-        <!-- Card 1: Fresh & Citrus -->
-        <a href="shop.html?cat=citrus" class="category-card">
-          <div class="category-img-box">
-            <img src="assets/images/cat-citrus.jpg" alt="Fresh & Citrus Attar Collection">
-          </div>
+      <div class="categories-grid" aria-busy="true" aria-label="Loading fragrance categories">
+        <div class="category-card skeleton-card category-skeleton-card" aria-hidden="true">
+          <div class="category-img-box skeleton-box"></div>
           <div class="category-info-bar">
-            <div>
-              <h3>Fresh &amp; Citrus</h3>
-              <p>Bright and Refreshing</p>
+            <div class="category-info-text">
+              <div class="skeleton-box skeleton-line-lg" style="width: 68%;"></div>
+              <div class="skeleton-box skeleton-line" style="width: 44%;"></div>
             </div>
-            <div class="category-circle-arrow" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
+            <div class="skeleton-box skeleton-circle"></div>
           </div>
-        </a>
-
-        <!-- Card 2: Musk & Clean -->
-        <a href="shop.html?cat=musk" class="category-card">
-          <div class="category-img-box">
-            <img src="assets/images/cat-musk.jpg" alt="Musk & Clean Attar Collection">
-          </div>
+        </div>
+        <div class="category-card skeleton-card category-skeleton-card" aria-hidden="true">
+          <div class="category-img-box skeleton-box"></div>
           <div class="category-info-bar">
-            <div>
-              <h3>Musk &amp; Clean</h3>
-              <p>Soft and Comforting</p>
+            <div class="category-info-text">
+              <div class="skeleton-box skeleton-line-lg" style="width: 62%;"></div>
+              <div class="skeleton-box skeleton-line" style="width: 40%;"></div>
             </div>
-            <div class="category-circle-arrow" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
+            <div class="skeleton-box skeleton-circle"></div>
           </div>
-        </a>
-
-        <!-- Card 3: Oud & Woody -->
-        <a href="shop.html?cat=oud" class="category-card">
-          <div class="category-img-box">
-            <img src="assets/images/cat-oud.jpg" alt="Oud & Woody Attar Collection">
-          </div>
+        </div>
+        <div class="category-card skeleton-card category-skeleton-card" aria-hidden="true">
+          <div class="category-img-box skeleton-box"></div>
           <div class="category-info-bar">
-            <div>
-              <h3>Oud &amp; Woody</h3>
-              <p>Deep and Rich</p>
+            <div class="category-info-text">
+              <div class="skeleton-box skeleton-line-lg" style="width: 72%;"></div>
+              <div class="skeleton-box skeleton-line" style="width: 48%;"></div>
             </div>
-            <div class="category-circle-arrow" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
+            <div class="skeleton-box skeleton-circle"></div>
           </div>
-        </a>
-
-        <!-- Card 4: Sweet & Warm -->
-        <a href="shop.html?cat=floral" class="category-card">
-          <div class="category-img-box">
-            <img src="assets/images/cat-floral.jpg" alt="Sweet & Warm Attar Collection">
-          </div>
+        </div>
+        <div class="category-card skeleton-card category-skeleton-card" aria-hidden="true">
+          <div class="category-img-box skeleton-box"></div>
           <div class="category-info-bar">
-            <div>
-              <h3>Sweet &amp; Warm</h3>
-              <p>Sweet and Inviting</p>
+            <div class="category-info-text">
+              <div class="skeleton-box skeleton-line-lg" style="width: 60%;"></div>
+              <div class="skeleton-box skeleton-line" style="width: 42%;"></div>
             </div>
-            <div class="category-circle-arrow" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
+            <div class="skeleton-box skeleton-circle"></div>
           </div>
-        </a>
+        </div>
       </div>
     </div>
   </section>
@@ -310,8 +275,51 @@
       </div>
 
       <!-- Up to 4 actual products in responsive product grid -->
-      <div class="products-grid-row" id="index-products-container">
-        <!-- Populated dynamically from actual product catalogue by JS -->
+      <div class="products-grid-row" id="index-products-container" aria-busy="true" aria-label="Loading customer favourites">
+        <div class="attar-product-card skeleton-card product-skeleton-card" aria-hidden="true">
+          <div class="product-img-wrap skeleton-box"></div>
+          <div class="product-card-details">
+            <div class="skeleton-box skeleton-badge"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 78%;"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 34%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 92%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 65%;"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+        </div>
+        <div class="attar-product-card skeleton-card product-skeleton-card" aria-hidden="true">
+          <div class="product-img-wrap skeleton-box"></div>
+          <div class="product-card-details">
+            <div class="skeleton-box skeleton-badge"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 70%;"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 30%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 88%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 60%;"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+        </div>
+        <div class="attar-product-card skeleton-card product-skeleton-card" aria-hidden="true">
+          <div class="product-img-wrap skeleton-box"></div>
+          <div class="product-card-details">
+            <div class="skeleton-box skeleton-badge"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 82%;"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 36%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 90%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 58%;"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+        </div>
+        <div class="attar-product-card skeleton-card product-skeleton-card" aria-hidden="true">
+          <div class="product-img-wrap skeleton-box"></div>
+          <div class="product-card-details">
+            <div class="skeleton-box skeleton-badge"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 74%;"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 32%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 85%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 62%;"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -930,34 +938,40 @@
 
       // Dynamically generate Shop by Fragrance Type category cards from spreadsheet products
       const categoriesGrid = document.querySelector(".categories-grid");
-      if (categoriesGrid && loadedProducts && loadedProducts.length > 0) {
-        // Collect unique categories and assign an image and sample description
-        const categoryMap = new Map();
-        loadedProducts.forEach(p => {
-          if (!p.category) return;
-          const rawCats = String(p.category).split(/[,/|]+/).map(c => c.trim()).filter(Boolean);
-          rawCats.forEach(catName => {
-            const key = catName.toLowerCase();
-            if (!categoryMap.has(key)) {
-              categoryMap.set(key, {
-                name: catName,
-                slug: encodeURIComponent(key),
-                imageUrl: p.imageUrl || "assets/images/cat-musk.jpg",
-                count: 1
-              });
-            } else {
-              categoryMap.get(key).count++;
-            }
-          });
-        });
+      const container = document.getElementById("index-products-container");
 
-        if (categoryMap.size > 0) {
-          categoriesGrid.innerHTML = "";
-          const topCategories = Array.from(categoryMap.values())
-            .sort((a, b) => b.count - a.count)
-            .slice(0, 4);
-          topCategories.forEach(cat => {
-            const catCard = `
+      if (categoriesGrid) {
+        categoriesGrid.removeAttribute("aria-busy");
+        categoriesGrid.removeAttribute("aria-label");
+
+        if (loadedProducts && loadedProducts.length > 0) {
+          // Collect unique categories and assign an image and sample description
+          const categoryMap = new Map();
+          loadedProducts.forEach(p => {
+            if (!p.category) return;
+            const rawCats = String(p.category).split(/[,/|]+/).map(c => c.trim()).filter(Boolean);
+            rawCats.forEach(catName => {
+              const key = catName.toLowerCase();
+              if (!categoryMap.has(key)) {
+                categoryMap.set(key, {
+                  name: catName,
+                  slug: encodeURIComponent(key),
+                  imageUrl: p.imageUrl || "assets/images/cat-musk.jpg",
+                  count: 1
+                });
+              } else {
+                categoryMap.get(key).count++;
+              }
+            });
+          });
+
+          if (categoryMap.size > 0) {
+            categoriesGrid.innerHTML = "";
+            const topCategories = Array.from(categoryMap.values())
+              .sort((a, b) => b.count - a.count)
+              .slice(0, 4);
+            topCategories.forEach(cat => {
+              const catCard = `
               <a href="shop.html?cat=${cat.slug}" class="category-card">
                 <div class="category-img-box">
                   <img src="${cat.imageUrl}" alt="${cat.name} Attar Collection" onerror="this.onerror=null;this.src='assets/images/cat-musk.jpg';">
@@ -976,17 +990,25 @@
                 </div>
               </a>
             `;
-            categoriesGrid.innerHTML += catCard;
-          });
+              categoriesGrid.innerHTML += catCard;
+            });
+          } else {
+            categoriesGrid.innerHTML = `<div style="grid-column: 1 / -1;" class="text-center py-4"><p class="text-muted mb-0">No fragrance categories available at the moment.</p></div>`;
+          }
+        } else {
+          categoriesGrid.innerHTML = `<div style="grid-column: 1 / -1;" class="text-center py-4"><p class="text-muted mb-0">Unable to load categories right now. Please try again later.</p></div>`;
         }
       }
 
       // Render Customer Favourites / Best Sellers from loaded products
-      const container = document.getElementById("index-products-container");
+      if (container) {
+        container.removeAttribute("aria-busy");
+        container.removeAttribute("aria-label");
+      }
 
       if (!loadedProducts || loadedProducts.length === 0) {
         if (container) {
-          container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
+          container.innerHTML = `<div style="grid-column: 1 / -1;" class="text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
         }
         return;
       }
