@@ -180,7 +180,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         const qtyInput = document.getElementById('product-qty');
         const btnMinus = document.getElementById('btn-qty-minus');
         const btnPlus = document.getElementById('btn-qty-plus');
+        const stickyPriceEl = document.getElementById('sticky-buy-price');
         let selectedVariation = (product.variations && product.variations.length > 0) ? product.variations[0] : { id: "3ml", name: "3ml", price: 99 };
+
+        const updateDisplayedPrice = (price) => {
+            const priceEl = document.getElementById('product-price');
+            if (priceEl) priceEl.textContent = `₹${price}`;
+            if (stickyPriceEl) stickyPriceEl.textContent = `at ₹${price}`;
+        };
 
         const updateDisplayedPriceAndCombo = () => {
             const qty = Math.min(20, Math.max(1, parseInt(qtyInput.value, 10) || 1));
@@ -188,7 +195,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const total = typeof getTieredLineTotal === 'function'
                 ? getTieredLineTotal(selectedVariation, qty)
                 : (selectedVariation.price || 99) * qty;
-            document.getElementById('product-price').textContent = `₹${total}`;
+            updateDisplayedPrice(total);
 
             if (comboPillsContainer) {
                 comboPillsContainer.querySelectorAll('.pill-size-btn').forEach(b => {
@@ -248,7 +255,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
             renderComboPills();
         } else {
-            document.getElementById('product-price').textContent = `₹99`;
+            updateDisplayedPrice(99);
         }
 
         // Handle Quantity Controls (1 to 20 max)
@@ -268,13 +275,59 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
 
-        // Add to Cart Logic
+        // Shared Add to Cart & Buy Now actions
+        const handleAddToCart = () => {
+            const qty = parseInt(qtyInput.value) || 1;
+            addToCartWithQty(product.id, selectedVariation.id, qty, true);
+        };
+
+        const handleBuyNow = () => {
+            const qty = parseInt(qtyInput.value) || 1;
+            addToCartWithQty(product.id, selectedVariation.id, qty, false);
+            window.location.href = 'checkout.html';
+        };
+
+        // Main Add to Cart & Buy Now Buttons
         const btnAddCart = document.getElementById('btn-add-cart');
-        if (btnAddCart) {
-            btnAddCart.addEventListener('click', () => {
-                const qty = parseInt(qtyInput.value) || 1;
-                addToCartWithQty(product.id, selectedVariation.id, qty);
-            });
+        if (btnAddCart) btnAddCart.addEventListener('click', handleAddToCart);
+
+        const btnBuyNow = document.getElementById('btn-buy-now');
+        if (btnBuyNow) btnBuyNow.addEventListener('click', handleBuyNow);
+
+        // Sticky Footer Add to Cart & Buy Now Buttons
+        const stickyBtnAddCart = document.getElementById('sticky-btn-add-cart');
+        if (stickyBtnAddCart) stickyBtnAddCart.addEventListener('click', handleAddToCart);
+
+        const stickyBtnBuyNow = document.getElementById('sticky-btn-buy-now');
+        if (stickyBtnBuyNow) stickyBtnBuyNow.addEventListener('click', handleBuyNow);
+
+        // Show sticky bottom bar until user reaches the main Add to Cart section
+        const stickyBar = document.getElementById('sticky-buy-bar');
+        const actionRow = document.getElementById('product-action-row');
+        if (stickyBar && actionRow) {
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                stickyBar.classList.remove('is-visible');
+                            } else {
+                                stickyBar.classList.add('is-visible');
+                            }
+                        });
+                    },
+                    { threshold: 0.1 }
+                );
+                observer.observe(actionRow);
+            } else {
+                const updateStickyVisibility = () => {
+                    const rect = actionRow.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    stickyBar.classList.toggle('is-visible', !isVisible);
+                };
+                window.addEventListener('scroll', updateStickyVisibility, { passive: true });
+                updateStickyVisibility();
+            }
         }
 
     } else {
