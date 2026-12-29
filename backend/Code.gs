@@ -50,11 +50,20 @@ function doGet(e) {
         
         sizes.forEach(function(size) {
           if (rowData[size.key] && !isNaN(rowData[size.key])) {
-            variations.push({
+            var vObj = {
               id: size.name,
               name: size.name,
               price: parseFloat(rowData[size.key])
-            });
+            };
+            var key2 = size.key + "_2Combo";
+            var key3 = size.key + "_3Combo";
+            if (rowData[key2] && !isNaN(rowData[key2])) {
+              vObj.price2Combo = parseFloat(rowData[key2]);
+            }
+            if (rowData[key3] && !isNaN(rowData[key3])) {
+              vObj.price3Combo = parseFloat(rowData[key3]);
+            }
+            variations.push(vObj);
           }
         });
 

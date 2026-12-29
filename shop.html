@@ -34,6 +34,97 @@
       border-color: var(--primary-dark);
       box-shadow: 0 4px 14px rgba(7, 30, 24, 0.15);
     }
+
+    /* Mobile Category Filter Toggle & Dropdown */
+    .shop-filter-wrapper {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .mobile-filter-toggle-btn {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(7, 30, 24, 0.05);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mobile-filter-toggle-btn:hover,
+    .mobile-filter-toggle-btn[aria-expanded="true"] {
+      border-color: var(--primary-dark);
+      box-shadow: 0 6px 18px rgba(7, 30, 24, 0.1);
+    }
+
+    .mobile-filter-toggle-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-filter-active-label {
+      color: var(--gold-dark);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-filter-chevron {
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .mobile-filter-toggle-btn[aria-expanded="true"] .mobile-filter-chevron {
+      transform: rotate(180deg);
+    }
+
+    .shop-category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 767.98px) {
+      .mobile-filter-toggle-btn {
+        display: flex;
+      }
+
+      .shop-category-pills {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: #FFFFFF;
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 14px;
+        box-shadow: 0 14px 36px rgba(7, 30, 24, 0.14);
+        gap: 8px;
+      }
+
+      .shop-category-pills.open {
+        display: flex;
+      }
+
+      .shop-category-pills .combo-filter-btn {
+        padding: 7px 14px;
+        font-size: 0.82rem;
+      }
+    }
   </style>
 </head>
 
@@ -63,7 +154,6 @@
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="shop.html" class="active">Shop</a></li>
-        <li><a href="combos.html">Combos</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -115,7 +205,6 @@
       <ul class="mobile-nav-list">
         <li><a href="index.html"><span>Home</span> &rarr;</a></li>
         <li><a href="shop.html" class="active"><span>Shop</span> &rarr;</a></li>
-        <li><a href="combos.html"><span>Combos</span> &rarr;</a></li>
         <li><a href="about.html"><span>About</span> &rarr;</a></li>
         <li><a href="contact.html"><span>Contact</span> &rarr;</a></li>
       </ul>
@@ -143,26 +232,84 @@
   <!-- Product Grid -->
   <section class="py-5">
     <div class="hero-container">
-      <!-- Category Filter Pills Bar -->
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-4" id="shop-category-pills">
-        <a href="shop.html" class="combo-filter-btn active" data-cat="all">All Attars</a>
+      <!-- Category Filter Pills Bar (collapsible dropdown on mobile) -->
+      <div class="shop-filter-wrapper" id="shop-filter-wrapper">
+        <button type="button" class="mobile-filter-toggle-btn" id="mobile-filter-toggle-btn"
+          aria-expanded="false" aria-controls="shop-category-pills">
+          <span class="mobile-filter-toggle-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+              <line x1="10" y1="18" x2="14" y2="18"></line>
+            </svg>
+            <span>Categories:</span>
+            <span class="mobile-filter-active-label" id="mobile-filter-active-label">All Attars</span>
+          </span>
+          <svg class="mobile-filter-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div class="shop-category-pills" id="shop-category-pills">
+          <a href="shop.html" class="combo-filter-btn active" data-cat="all">All Attars</a>
+        </div>
       </div>
 
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-2 border-bottom">
         <div>
           <span class="fw-bold text-dark small text-uppercase" id="shop-category-heading">Showing All Attars</span>
-          <span class="badge bg-light text-dark ms-2" id="shop-filter-badge" style="display: none; border: 1px solid var(--border-subtle);"></span>
+          <span class="badge bg-light text-dark ms-2" id="shop-filter-badge"
+            style="display: none; border: 1px solid var(--border-subtle);"></span>
         </div>
         <div class="d-flex align-items-center gap-2">
-          <a href="shop.html" id="shop-reset-filter-btn" class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="display: none; font-size: 0.78rem;">Clear Filter</a>
+          <a href="shop.html" id="shop-reset-filter-btn" class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+            style="display: none; font-size: 0.78rem;">Clear Filter</a>
           <span class="text-muted small">Pan-India Express Shipping</span>
         </div>
       </div>
 
-      <div class="products-grid-row" id="shop-products-container">
-        <div class="col-12 text-center py-5">
-          <div class="spinner-border text-dark" role="status"></div>
-          <p class="mt-3 text-muted">Loading collection...</p>
+      <div class="products-grid-row" id="shop-products-container" aria-busy="true" aria-label="Loading collection">
+        <div class="attar-product-card skeleton-card product-skeleton-card" aria-hidden="true">
+          <div class="product-img-wrap skeleton-box"></div>
+          <div class="product-card-details">
+            <div class="skeleton-box skeleton-badge"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 78%;"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 34%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 90%;"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+        </div>
+        <div class="attar-product-card skeleton-card product-skeleton-card" aria-hidden="true">
+          <div class="product-img-wrap skeleton-box"></div>
+          <div class="product-card-details">
+            <div class="skeleton-box skeleton-badge"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 70%;"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 30%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 85%;"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+        </div>
+        <div class="attar-product-card skeleton-card product-skeleton-card" aria-hidden="true">
+          <div class="product-img-wrap skeleton-box"></div>
+          <div class="product-card-details">
+            <div class="skeleton-box skeleton-badge"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 82%;"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 36%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 88%;"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+        </div>
+        <div class="attar-product-card skeleton-card product-skeleton-card" aria-hidden="true">
+          <div class="product-img-wrap skeleton-box"></div>
+          <div class="product-card-details">
+            <div class="skeleton-box skeleton-badge"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 74%;"></div>
+            <div class="skeleton-box skeleton-line-lg" style="width: 32%;"></div>
+            <div class="skeleton-box skeleton-line" style="width: 82%;"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -198,7 +345,6 @@
           <ul class="footer-links-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="shop.html">Shop</a></li>
-            <li><a href="combos.html">Combos</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -241,7 +387,8 @@
         <div>
           <h4 class="footer-col-title">Follow Us</h4>
           <div class="footer-social-icons">
-            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer" class="footer-social-icon" aria-label="Instagram">
+            <a href="https://www.instagram.com/scent_aura_x/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-icon" aria-label="Instagram">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -274,16 +421,52 @@
       const badgeEl = document.getElementById("shop-filter-badge");
       const resetBtn = document.getElementById("shop-reset-filter-btn");
       const pillsContainer = document.getElementById("shop-category-pills");
+      const filterWrapper = document.getElementById("shop-filter-wrapper");
+      const filterToggleBtn = document.getElementById("mobile-filter-toggle-btn");
+      const filterActiveLabel = document.getElementById("mobile-filter-active-label");
+
+      // Wire mobile category dropdown toggle
+      if (filterToggleBtn && pillsContainer) {
+        const setFilterMenuOpen = (isOpen) => {
+          pillsContainer.classList.toggle("open", isOpen);
+          filterToggleBtn.setAttribute("aria-expanded", String(isOpen));
+        };
+
+        filterToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setFilterMenuOpen(!pillsContainer.classList.contains("open"));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (filterWrapper && !filterWrapper.contains(e.target)) {
+            setFilterMenuOpen(false);
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            setFilterMenuOpen(false);
+          }
+        });
+      }
 
       // Check category from URL query parameters (e.g. ?cat=musk, ?category=Floral)
       const urlParams = new URLSearchParams(window.location.search);
       const rawCatParam = (urlParams.get("cat") || urlParams.get("category") || "").trim();
       const catParam = rawCatParam.toLowerCase();
 
+      if (filterActiveLabel) {
+        filterActiveLabel.textContent = catParam
+          ? catParam.charAt(0).toUpperCase() + catParam.slice(1)
+          : "All Attars";
+      }
+
       const loadedProducts = await loadProducts();
+      container.removeAttribute("aria-busy");
+      container.removeAttribute("aria-label");
 
       if (!loadedProducts || loadedProducts.length === 0) {
-        container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
+        container.innerHTML = `<div style="grid-column: 1 / -1;" class="text-center py-5"><p class="text-muted">No products available at the moment.</p></div>`;
         return;
       }
 
@@ -344,7 +527,7 @@
       container.innerHTML = "";
 
       displayProducts.forEach((product, idx) => {
-        const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 399, name: "3ml", id: "3ml" };
+        const defaultVariation = (product.variations && product.variations[0]) ? product.variations[0] : { price: 99, name: "3ml", id: "3ml" };
         const isBestsellerBadge = idx === 0 || product.isBestseller;
         const subText = product.subCategory || product.category || "Pure & Long Lasting Attar";
 
