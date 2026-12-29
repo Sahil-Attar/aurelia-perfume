@@ -1290,7 +1290,7 @@ h4,
 .product-detail-card {
   background: #FFFFFF;
   border-radius: 24px;
-  padding: 24px 20px;
+  padding: 22px 18px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
   border: 1px solid var(--border-subtle);
 }
@@ -1324,6 +1324,12 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .product-detail-image-box {
+    max-width: 100%;
+  }
 }
 
 .product-detail-image-box img {
